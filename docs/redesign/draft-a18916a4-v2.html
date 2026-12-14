@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0B0A">
+  <meta name="description" content="Juliano Sinaj is a full-stack developer specializing in clean architecture, high-performance backends, and modern interfaces.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://github.com/JulianoSinaj">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Juliano Sinaj — Full-Stack Developer">
+  <meta property="og:description" content="Clean architecture, high-performance backends, and modern interfaces built from architecture to production.">
+  <meta property="og:url" content="https://github.com/JulianoSinaj">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Juliano Sinaj — Full-Stack Developer">
+  <meta name="twitter:description" content="Clean architecture, high-performance backends, and modern interfaces.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%230A0B0A'/><circle cx='32' cy='32' r='20' fill='none' stroke='%23FF5B1F' stroke-width='3'/><circle cx='32' cy='32' r='10' fill='none' stroke='%23E9E9E4' stroke-width='2'/></svg>">
+  <title>Juliano Sinaj — Full-Stack Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter+Tight:wght@400;500;600&amp;family=Newsreader:ital,wght@0,400;1,400&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0A0B0A;--fg:#E9E9E4;--accent:#FF5B1F;--grey:#6B6B66;--pill-bg:#E9E9E4;--pill-fg:#0A0B0A;--font-display:'Inter Tight',system-ui,sans-serif;--font-serif:'Newsreader',Georgia,serif;--font-text:'Inter Tight',system-ui,sans-serif;--font-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--hairline:rgba(233,233,228,.18);--muted:rgba(233,233,228,.68);--space-1:.5rem;--space-2:2.5rem;--space-3:4rem;--space-4:7rem;--radius-pill:999px;--ease:cubic-bezier(.16,1,.3,1)}
+    html{background:var(--bg);scroll-padding-top:5rem}
+    *{box-sizing:border-box}
+    body{margin:0}
+    .terrain-grid{background-image:linear-gradient(rgba(233,233,228,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(233,233,228,.055) 1px,transparent 1px);background-size:48px 48px}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+    .reveal.is-visible{opacity:1;transform:translateY(0)}
+    .field-error{border-color:var(--accent)!important}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="min-h-screen overflow-x-hidden bg-[var(--bg)] font-[var(--font-text)] text-[var(--fg)] selection:bg-[var(--accent)] selection:text-[var(--bg)]" data-sd-id="1">
+    <a id="skip-main-link" href="#main-content" class="fixed left-4 top-3 z-[70] -translate-y-20 bg-[var(--pill-bg)] px-5 py-3 font-[var(--font-mono)] text-xs text-[var(--pill-fg)] transition-transform focus:translate-y-0" data-sd-id="2">Skip to content</a>
+
+    <header class="fixed inset-x-0 top-0 z-50 h-20 border-b border-white/10 bg-[var(--bg)]" data-sd-id="3">
+      <nav class="mx-auto flex h-full max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12" aria-label="Main navigation" data-sd-id="4">
+        <a id="nav-brand-link" href="#home" class="flex min-h-11 items-center gap-3 font-[var(--font-display)] text-xl font-semibold tracking-[-0.04em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]" data-sd-id="5">
+          <span class="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--accent)]" data-sd-id="6"><span class="h-2 w-2 rounded-full bg-[var(--accent)]" data-sd-id="7"></span></span>JULIANO SINAJ
+        </a>
+        <div class="hidden items-center gap-8 font-[var(--font-mono)] text-[11px] uppercase tracking-[.12em] md:flex" data-sd-id="8">
+          <a id="nav-platform-link" href="#layers" class="min-h-11 py-3 text-[var(--muted)] transition-colors hover:text-[var(--fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]" data-sd-id="9">Stack</a>
+          <a id="nav-pricing-link" href="#region" class="min-h-11 py-3 text-[var(--muted)] transition-colors hover:text-[var(--fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]" data-sd-id="10">Projects</a>
+        </div>
+        <a id="nav-demo-link" href="#demo" class="inline-flex min-h-11 items-center rounded-full bg-[var(--pill-bg)] px-5 font-[var(--font-mono)] text-[10px] uppercase tracking-[.12em] text-[var(--pill-fg)] transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]" data-sd-id="11">Start a project</a>
+      </nav>
+    </header>
+
+    <main id="main-content" data-sd-id="12">
+      <section id="home" class="relative min-h-[100dvh] overflow-hidden pt-20" data-sd-id="13">
+        <canvas id="terrain-canvas" class="absolute inset-0 h-full w-full" aria-hidden="true" data-sd-id="14"></canvas>
+        <div class="terrain-grid pointer-events-none absolute inset-0 opacity-30" data-sd-id="15"></div>
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[var(--bg)] via-[var(--bg)]/75 to-transparent" data-sd-id="16"></div>
+        <div class="relative mx-auto flex min-h-[calc(100dvh-5rem)] max-w-[1440px] flex-col justify-between px-5 py-10 sm:px-8 sm:py-14 lg:px-12 lg:py-16" data-sd-id="17">
+          <div class="flex items-center gap-3 font-[var(--font-mono)] text-[10px] uppercase tracking-[.16em] text-[var(--accent)]" data-sd-id="18">
+            <span class="text-lg" data-sd-id="19">✳</span>Full-stack developer from Ancona, Italy
+          </div>
+          <div class="max-w-5xl py-16" data-sd-id="20">
+            <p class="mb-5 font-[var(--font-mono)] text-[10px] uppercase tracking-[.16em] text-[var(--grey)]" data-sd-id="21">Full-Stack Developer · Clean Architecture · High-Performance Backends · Modern Interfaces</p>
+            <h1 class="max-w-5xl font-[var(--font-display)] text-[clamp(3.5rem,8.2vw,8rem)] font-medium leading-[.84] tracking-[-.065em]" data-sd-id="22">Juliano <span class="font-[var(--font-serif)] font-normal italic text-[var(--accent)]" data-sd-id="23">Sinaj.</span></h1>
+            <div class="mt-9 grid max-w-4xl gap-7 md:grid-cols-[1fr_auto] md:items-end" data-sd-id="24">
+              <p class="max-w-xl text-base leading-7 text-[var(--muted)] sm:text-lg" data-sd-id="25">I architect high-performance systems and build modern interfaces that turn complex requirements into dependable products.</p>
+              <a id="hero-sites-link" href="#region" class="inline-flex min-h-14 w-fit items-center gap-4 rounded-full bg-[var(--pill-bg)] px-7 font-[var(--font-mono)] text-[10px] uppercase tracking-[.14em] text-[var(--pill-fg)] transition-transform hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]" data-sd-id="26">Explore featured work <iconify-icon icon="lucide:arrow-down-right" class="text-lg"></iconify-icon></a>
+            </div>
+          </div>
+          <div class="flex flex-col gap-3 border-t border-white/10 pt-5 font-[var(--font-mono)] text-[9px] uppercase tracking-[.14em] text-[var(--grey)] sm:flex-row sm:justify-between" data-sd-id="27">
+            <span data-sd-id="28">Scroll to explore the portfolio</span><span data-sd-id="29">Architecture · Interface · Deployment</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="layers" class="border-t border-white/10 py-20 sm:py-28 lg:py-36" data-sd-id="30">
+        <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12" data-sd-id="31">
+          <p class="font-[var(--font-mono)] text-[10px] uppercase tracking-[.18em] text-[var(--accent)]" data-sd-id="32">01 / Technology stack</p>
+          <div class="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-24" data-sd-id="33">
+            <div class="reveal" data-sd-id="34">
+              <h2 class="font-[var(--font-display)] text-[clamp(3rem,6.5vw,6.5rem)] font-medium leading-[.88] tracking-[-.06em]" data-sd-id="35">Languages, frameworks,<br><span class="font-[var(--font-serif)] font-normal italic" data-sd-id="36">infrastructure.</span></h2>
+              <p class="mt-8 max-w-lg leading-7 text-[var(--muted)]" data-sd-id="37">A production-focused stack for designing clear domain boundaries, building dependable APIs, delivering modern interfaces, and shipping complete systems.</p>
+            </div>
+            <div class="reveal border-t border-white/10" data-sd-id="38">
+              <p class="py-5 font-[var(--font-mono)] text-[10px] uppercase tracking-[.18em] text-[var(--grey)]" data-sd-id="39">Core stack</p>
+              <div id="layer-controls" class="divide-y divide-white/10 border-y border-white/10" data-sd-id="40">
+                <label class="flex min-h-24 cursor-pointer items-center justify-between gap-5 py-5" data-sd-id="41"><span data-sd-id="42"><span class="block text-2xl" data-sd-id="43">Languages</span><span class="mt-1 block font-[var(--font-mono)] text-[9px] uppercase tracking-widest text-[var(--grey)]" data-sd-id="44">Java, C#, Python, JavaScript, C++, HTML5/CSS3</span></span><input id="terrain-toggle" type="checkbox" checked="" class="peer sr-only" data-sd-id="45"><span class="relative h-8 w-14 rounded-full border border-white/20 bg-white/5 transition-colors peer-checked:bg-[var(--accent)] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-[var(--accent)] after:absolute after:left-1 after:top-1 after:h-6 after:w-6 after:rounded-full after:bg-[var(--fg)] after:transition-transform peer-checked:after:translate-x-6" data-sd-id="46"></span></label>
+                <label class="flex min-h-24 cursor-pointer items-center justify-between gap-5 py-5" data-sd-id="47"><span data-sd-id="48"><span class="block text-2xl" data-sd-id="49">Frameworks</span><span class="mt-1 block font-[var(--font-mono)] text-[9px] uppercase tracking-widest text-[var(--grey)]" data-sd-id="50">.NET 10, Spring Boot, Hibernate/JPA, JavaFX, React</span></span><input id="sun-toggle" type="checkbox" checked="" class="peer sr-only" data-sd-id="51"><span class="relative h-8 w-14 rounded-full border border-white/20 bg-white/5 transition-colors peer-checked:bg-[var(--accent)] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-[var(--accent)] after:absolute after:left-1 after:top-1 after:h-6 after:w-6 after:rounded-full after:bg-[var(--fg)] after:transition-transform peer-checked:after:translate-x-6" data-sd-id="52"></span></label>
+                <label class="flex min-h-24 cursor-pointer items-center justify-between gap-5 py-5" data-sd-id="53"><span data-sd-id="54"><span class="block text-2xl" data-sd-id="55">Infrastructure</span><span class="mt-1 block font-[var(--font-mono)] text-[9px] uppercase tracking-widest text-[var(--grey)]" data-sd-id="56">PostgreSQL, MongoDB, Docker, Linux, MQTT</span></span><input id="utility-toggle" type="checkbox" checked="" class="peer sr-only" data-sd-id="57"><span class="relative h-8 w-14 rounded-full border border-white/20 bg-white/5 transition-colors peer-checked:bg-[var(--accent)] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-[var(--accent)] after:absolute after:left-1 after:top-1 after:h-6 after:w-6 after:rounded-full after:bg-[var(--fg)] after:transition-transform peer-checked:after:translate-x-6" data-sd-id="58"></span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="region" class="border-t border-white/10 bg-[var(--fg)] py-20 text-[var(--bg)] sm:py-28 lg:py-36" data-sd-id="59">
+        <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12" data-sd-id="60">
+          <div class="font-[var(--font-mono)] text-[10px] uppercase tracking-[.18em] text-[var(--accent)]" data-sd-id="61">02 / Featured projects</div>
+          <div class="mt-10 grid gap-10 lg:grid-cols-[1fr_.75fr] lg:items-end" data-sd-id="62">
+            <div class="reveal" data-sd-id="63"><p class="font-[var(--font-mono)] text-[10px] uppercase tracking-[.14em] text-[var(--grey)]" data-sd-id="64">Commercial work · Open-source systems · Production delivery</p><h2 class="mt-5 font-[var(--font-display)] text-[clamp(3rem,6vw,6rem)] font-medium leading-[.88] tracking-[-.06em]" data-sd-id="65">Four projects shipped from<br><span class="font-[var(--font-serif)] font-normal italic text-[var(--accent)]" data-sd-id="66">architecture to production.</span></h2></div>
+            <p class="reveal max-w-xl leading-7 text-[var(--grey)]" data-sd-id="67">Commercial platforms and engineering systems delivered across interface design, backend architecture, data persistence, infrastructure, and deployment.</p>
+          </div>
+          <div class="mt-14 border-t border-[var(--bg)]/20" data-sd-id="68">
+            <div class="flex flex-col gap-3 border-b border-[var(--bg)]/20 py-5 font-[var(--font-mono)] text-[9px] uppercase tracking-[.14em] sm:flex-row sm:justify-between" data-sd-id="69"><span data-sd-id="70">Selected work · Full product lifecycle</span><span id="scoring-label" data-sd-id="71">Viewing languages / frameworks / infrastructure</span></div>
+            <p id="empty-ranking" class="hidden border-b border-[var(--bg)]/20 py-8 text-sm" role="status" data-sd-id="72">Switch on at least one stack category to view the projects.</p>
+            <div class="overflow-x-auto" data-sd-id="73">
+              <table class="w-full min-w-[760px] border-collapse text-left" aria-label="Featured projects by Juliano Sinaj" data-sd-id="74">
+                <thead class="font-[var(--font-mono)] text-[9px] uppercase tracking-widest text-[var(--grey)]" data-sd-id="75"><tr class="border-b border-[var(--bg)]/20" data-sd-id="76"><th class="py-5 pr-5 font-normal" data-sd-id="77">Project</th><th class="px-3 py-5 font-normal" data-sd-id="78">Type</th><th class="px-3 py-5 font-normal" data-sd-id="79">Category</th><th class="px-3 py-5 font-normal" data-sd-id="80">Tech</th><th class="py-5 pl-3 text-right font-normal" data-sd-id="81">Status</th></tr></thead>
+                <tbody id="parcel-table" class="divide-y divide-[var(--bg)]/15" data-sd-id="82"></tbody>
+              </table>
+            </div>
+            <p class="mt-6 max-w-4xl font-[var(--font-mono)] text-[9px] uppercase leading-5 tracking-wider text-[var(--grey)]" data-sd-id="83">Selected commercial and engineering work spanning product design, clean architecture, secure APIs, real-time telemetry, and production deployment.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="field" class="border-t border-white/10 py-20 sm:py-28 lg:py-36" data-sd-id="84">
+        <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12" data-sd-id="85">
+          <p class="font-[var(--font-mono)] text-[10px] uppercase tracking-[.18em] text-[var(--accent)]" data-sd-id="86">03 / Working with</p>
+          <h2 class="reveal mt-10 max-w-5xl font-[var(--font-display)] text-[clamp(3rem,6.5vw,6.5rem)] font-medium leading-[.88] tracking-[-.06em]" data-sd-id="87">Shipping production systems<br><span class="font-[var(--font-serif)] font-normal italic text-[var(--accent)]" data-sd-id="88">since 2020.</span></h2>
+          <div class="mt-12 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4" data-sd-id="96">
+            <article class="reveal bg-[var(--bg)] py-8 sm:p-7" data-sd-id="97"><strong class="font-[var(--font-display)] text-5xl font-medium tracking-[-.05em]">4+</strong><p class="mt-4 text-sm leading-6 text-[var(--muted)]" data-sd-id="98">featured commercial and engineering builds</p></article>
+            <article class="reveal bg-[var(--bg)] py-8 sm:p-7" data-sd-id="99"><strong class="font-[var(--font-display)] text-5xl font-medium tracking-[-.05em]">360°</strong><p class="mt-4 text-sm leading-6 text-[var(--muted)]" data-sd-id="100">full lifecycle delivery from architecture to deployment</p></article>
+            <article class="reveal bg-[var(--bg)] py-8 sm:p-7" data-sd-id="101"><strong class="font-[var(--font-display)] text-5xl font-medium tracking-[-.05em]">5+</strong><p class="mt-4 text-sm leading-6 text-[var(--muted)]" data-sd-id="102">years shipping production-ready software</p></article>
+            <article class="reveal bg-[var(--bg)] py-8 sm:p-7" data-sd-id="103"><strong class="font-[var(--font-display)] text-5xl font-medium tracking-[-.05em]">3,000+</strong><p class="mt-4 text-sm leading-6 text-[var(--muted)]" data-sd-id="104">lines of deliberate application architecture</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="demo" class="border-t border-white/10 py-20 sm:py-28 lg:py-36" data-sd-id="105">
+        <div class="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-[.8fr_1fr] lg:gap-24 lg:px-12" data-sd-id="106">
+          <div data-sd-id="107">
+            <p class="font-[var(--font-mono)] text-[10px] uppercase tracking-[.18em] text-[var(--accent)]" data-sd-id="108">04 / Start a project</p>
+            <h2 class="reveal mt-9 font-[var(--font-display)] text-[clamp(3.2rem,6.5vw,6.5rem)] font-medium leading-[.88] tracking-[-.06em]" data-sd-id="109">Start your project<br><span class="font-[var(--font-serif)] font-normal italic text-[var(--accent)]" data-sd-id="110">this week.</span></h2>
+            <p class="mt-8 max-w-lg leading-7 text-[var(--muted)]" data-sd-id="111">Tell me your project scope and timeline. I will review your requirements and arrange a call to discuss architecture, stack, and delivery.</p>
+            <ol class="mt-10 space-y-5 border-t border-white/10 pt-7 text-sm text-[var(--muted)]" data-sd-id="112"><li class="flex gap-4" data-sd-id="113"><span class="font-[var(--font-mono)] text-[var(--accent)]" data-sd-id="114">01</span>I review your requirements within one business day.</li><li class="flex gap-4" data-sd-id="115"><span class="font-[var(--font-mono)] text-[var(--accent)]" data-sd-id="116">02</span>We discuss architecture, scope, and delivery priorities.</li><li class="flex gap-4" data-sd-id="117"><span class="font-[var(--font-mono)] text-[var(--accent)]" data-sd-id="118">03</span>You receive a clear technical path from build to production.</li></ol>
+          </div>
+          <form id="demo-form" class="reveal border border-white/10 p-5 sm:p-8" novalidate="" data-sd-id="119">
+            <div id="form-fields" class="grid gap-7 sm:grid-cols-2" data-sd-id="120">
+              <label class="block font-[var(--font-mono)] text-[9px] uppercase tracking-widest text-[var(--grey)]" data-sd-id="121">Full name<input id="full-name" name="fullName" autocomplete="name" class="mt-3 min-h-12 w-full border-b border-white/20 bg-transparent px-0 text-base normal-case tracking-normal text-[var(--fg)] outline-none transition-colors focus:border-[var(--accent)]" aria-describedby="name-error" data-sd-id="122"><span id="name-error" class="mt-2 hidden text-[10px] normal-case tracking-normal text-[var(--accent)]" data-sd-id="123">Please enter your name.</span></label>
+              <label class="block font-[var(--font-mono)] text-[9px] uppercase tracking-widest text-[var(--grey)]" data-sd-id="124">Company<input id="company" name="company" autocomplete="organization" class="mt-3 min-h-12 w-full border-b border-white/20 bg-transparent px-0 text-base normal-case tracking-normal text-[var(--fg)] outline-none transition-colors focus:border-[var(--accent)]" aria-describedby="company-error" data-sd-id="125"><span id="company-error" class="mt-2 hidden text-[10px] normal-case tracking-normal text-[var(--accent)]" data-sd-id="126">Please enter your company.</span></label>
+              <label class="block font-[var(--font-mono)] text-[9px] uppercase tracking-widest text-[var(--grey)] sm:col-span-2" data-sd-id="127">What type of project?<select id="use-case" name="useCase" class="mt-3 min-h-12 w-full border-b border-white/20 bg-[var(--bg)] px-0 text-base normal-case tracking-normal text-[var(--fg)] outline-none focus:border-[var(--accent)]" data-sd-id="128"><option data-sd-id="129">MVP development</option><option data-sd-id="130">Full-scale platform</option><option data-sd-id="131">Optimization and scaling</option><option data-sd-id="132">Ongoing team support</option><option data-sd-id="133">Security and infrastructure</option></select></label>
+              <label class="block font-[var(--font-mono)] text-[9px] uppercase tracking-widest text-[var(--grey)] sm:col-span-2" data-sd-id="134">Project timeline<input id="region-interest" name="timeline" class="mt-3 min-h-12 w-full border-b border-white/20 bg-transparent px-0 text-base normal-case tracking-normal text-[var(--fg)] outline-none focus:border-[var(--accent)]" placeholder="e.g. 8–12 weeks" data-sd-id="135"></label>
+              <button id="submit-demo-btn" type="submit" class="min-h-14 rounded-full bg-[var(--accent)] px-7 font-[var(--font-mono)] text-[10px] uppercase tracking-[.16em] text-[var(--bg)] transition-transform hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--fg)] disabled:cursor-wait disabled:opacity-60 sm:col-span-2" data-sd-id="136">Start a project</button>
+              <p class="text-center font-[var(--font-mono)] text-[8px] uppercase leading-5 tracking-widest text-[var(--grey)] sm:col-span-2" data-sd-id="137">No newsletter. I use your details only to discuss your project.</p>
+            </div>
+            <div id="form-success" class="hidden min-h-[390px] items-center justify-center text-center" role="status" aria-live="polite" data-sd-id="138"><div data-sd-id="139"><iconify-icon icon="lucide:circle-check" class="text-5xl text-[var(--accent)]"></iconify-icon><h3 class="mt-6 font-[var(--font-display)] text-4xl tracking-tight" data-sd-id="140">Request received.</h3><p class="mx-auto mt-5 max-w-md leading-7 text-[var(--muted)]" data-sd-id="141">Thank you. I will review your details and email you within one business day to discuss your project.</p></div></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10 py-12" data-sd-id="142">
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12" data-sd-id="143"><div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto]" data-sd-id="144"><div data-sd-id="145"><p class="font-[var(--font-display)] text-2xl font-semibold tracking-tight" data-sd-id="146">JULIANO SINAJ</p><p class="mt-4 max-w-sm text-sm text-[var(--muted)]" data-sd-id="147">Full-stack development for dependable platforms, high-performance backends, and modern interfaces.</p></div><div data-sd-id="148"><p class="font-[var(--font-mono)] text-[9px] uppercase tracking-widest text-[var(--grey)]" data-sd-id="149">Portfolio</p><div class="mt-4 flex flex-col gap-3 text-sm" data-sd-id="150"><a id="footer-samples-link" href="#region" class="hover:text-[var(--accent)]" data-sd-id="151">Featured projects</a><a id="footer-coverage-link" href="#layers" class="hover:text-[var(--accent)]" data-sd-id="152">Technology stack</a><a id="footer-security-link" href="https://github.com/JulianoSinaj" class="hover:text-[var(--accent)]" data-sd-id="153">GitHub</a></div></div><div data-sd-id="154"><p class="font-[var(--font-mono)] text-[9px] uppercase tracking-widest text-[var(--grey)]" data-sd-id="155">Contact</p><a id="footer-demo-link" href="#demo" class="mt-4 inline-block text-sm hover:text-[var(--accent)]" data-sd-id="156">Start a project</a></div></div><div class="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 font-[var(--font-mono)] text-[9px] uppercase tracking-widest text-[var(--grey)] sm:flex-row sm:justify-between" data-sd-id="157"><span data-sd-id="158">© 2026 Juliano Sinaj</span><span data-sd-id="159">Ancona, Italy · Remote</span></div></div>
+    </footer>
+  </div>
+
+  <script>
+    const parcels=[
+      {name:'Maria Maria',type:'E-commerce platform',category:'Full-Stack',tech:'Payments',link:'https://www.maria-maria.de/',status:'Shipped'},
+      {name:'Taccalite',type:'Commercial portal',category:'UI/UX',tech:'Backend',link:'https://taccalite.testdemo.it/',status:'Shipped'},
+      {name:'School Library',type:'Enterprise platform',category:'.NET 10',tech:'CQRS',link:'https://github.com/JulianoSinaj/School-Library-TeacherStudent',status:'Shipped'},
+      {name:'IoT Dashboard',type:'Real-time system',category:'C++',tech:'MQTT',link:'https://github.com/JulianoSinaj/lot-UNICAM-Dashboard',status:'Shipped'}
+    ];
+    const toggles=[document.getElementById('terrain-toggle'),document.getElementById('sun-toggle'),document.getElementById('utility-toggle')];
+    const table=document.getElementById('parcel-table');
+    function renderRanking(){
+      const active=toggles.map(t=>t.checked), count=active.filter(Boolean).length;
+      document.getElementById('empty-ranking').classList.toggle('hidden',count>0);
+      document.getElementById('scoring-label').textContent=count?`Viewing ${['languages','frameworks','infrastructure'].filter((_,i)=>active[i]).join(' / ')}`:'Stack filters paused';
+      table.innerHTML=count?parcels.map((p,i)=>`<tr><td class="py-5 pr-5"><a id="project-table-link-${i + 1}" href="${p.link}" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 font-medium hover:text-[var(--accent)]">${p.name}<iconify-icon icon="lucide:arrow-up-right" class="text-sm"></iconify-icon></a></td><td class="px-3 py-5">${p.type}</td><td class="px-3 py-5">${p.category}</td><td class="px-3 py-5">${p.tech}</td><td class="py-5 pl-3 text-right font-[var(--font-mono)] text-sm uppercase">${p.status}</td></tr>`).join(''):'';
+    }
+    toggles.forEach(t=>t.addEventListener('change',renderRanking)); renderRanking();
+
+    const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}}),{threshold:.15});
+    document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+    const form=document.getElementById('demo-form');
+    const fields=[{input:document.getElementById('full-name'),error:document.getElementById('name-error')},{input:document.getElementById('company'),error:document.getElementById('company-error')}];
+    function validateField(item){const invalid=!item.input.value.trim();item.input.classList.toggle('field-error',invalid);item.error.classList.toggle('hidden',!invalid);item.input.setAttribute('aria-invalid',String(invalid));return !invalid}
+    fields.forEach(item=>item.input.addEventListener('blur',()=>validateField(item)));
+    form.addEventListener('submit',event=>{event.preventDefault();const valid=fields.map(validateField).every(Boolean);if(!valid){fields.find(item=>!item.input.value.trim()).input.focus();return}const button=document.getElementById('submit-demo-btn');button.disabled=true;button.textContent='Sending';setTimeout(()=>{document.getElementById('form-fields').classList.add('hidden');const success=document.getElementById('form-success');success.classList.remove('hidden');success.classList.add('flex');},700)});
+
+    const canvas=document.getElementById('terrain-canvas');
+    const gl=canvas.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});
+    if(gl){
+      const vertex=`attribute vec2 p;uniform float time;uniform float tilt;varying float h;float hash(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}float noise(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}void main(){float n=noise(p*5.0)+.5*noise(p*11.0);h=n;vec2 pos=p*2.0-1.0;pos.y+=(n-.5)*.42+tilt*.12*(pos.x);gl_Position=vec4(pos,0,1);gl_PointSize=1.15;}`;
+      const fragment=`precision mediump float;varying float h;uniform float layers;void main(){float iso=step(.84,fract(h*18.0));vec3 bg=vec3(.039,.043,.039);vec3 fg=vec3(.914,.914,.894);vec3 orange=vec3(1.0,.357,.122);float accent=step(.64,layers)*step(.92,fract(h*10.0));vec3 c=mix(bg,fg,iso*.55);c=mix(c,orange,accent*.75);gl_FragColor=vec4(c,1.0);}`;
+      function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);return s}const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);gl.useProgram(program);
+      const isMobile=window.matchMedia('(max-width: 640px)').matches;const count=isMobile?60000:200000;const points=new Float32Array(count*2);for(let i=0;i<count;i++){points[i*2]=(i%500)/499;points[i*2+1]=Math.floor(i/500)/(count/500-1)}const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,points,gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+      const timeLoc=gl.getUniformLocation(program,'time'),tiltLoc=gl.getUniformLocation(program,'tilt'),layersLoc=gl.getUniformLocation(program,'layers');let running=true;
+      function resize(){const dpr=Math.min(window.devicePixelRatio||1,isMobile?1.25:1.75);canvas.width=Math.floor(canvas.clientWidth*dpr);canvas.height=Math.floor(canvas.clientHeight*dpr);gl.viewport(0,0,canvas.width,canvas.height)}resize();window.addEventListener('resize',resize,{passive:true});
+      const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;function draw(ms){if(!running)return;gl.clearColor(.039,.043,.039,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(timeLoc,ms*.001);gl.uniform1f(tiltLoc,reduced?0:Math.min(1,window.scrollY/window.innerHeight));gl.uniform1f(layersLoc,toggles.filter(t=>t.checked).length/3);gl.drawArrays(gl.POINTS,0,count);if(!reduced)requestAnimationFrame(draw)}draw(0);document.addEventListener('visibilitychange',()=>{running=!document.hidden;if(running&&!reduced)requestAnimationFrame(draw)});
+    }
+  </script>
+
+</body></html>

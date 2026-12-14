@@ -5,40 +5,30 @@
  */
 interface SiteConfig {
   name: string
-  founder: string
-  role: string
-  /** Short status line shown next to the amber dot. */
-  availability: string
-  /** Hero status badge: status, then studio name. */
-  badge: { status: string; studio: string }
+  /** Studio the site belongs to, credited in the footer. */
+  studio: string
+  location: string
   email: string
-  links: { github: string; githubHandle: string; linkedin: string }
+  links: { github: string; linkedin: string }
 }
 
 export const site: SiteConfig = {
-  name: 'JUSA',
-  founder: 'Juliano Sinaj',
-  role: 'Full-stack software engineer',
-  availability: 'Open to new projects',
-  badge: { status: 'Available for Enterprise Projects', studio: 'JUSA Studio' },
+  name: 'Juliano Sinaj',
+  studio: 'JUSA',
+  location: 'Ancona, Italy',
 
-  /** Professional inquiry address, e.g. 'hello@jusa.dev'. */
-  email: '',
+  email: 'julianosinaj@gmail.com',
 
   links: {
     github: 'https://github.com/JulianoSinaj',
-    githubHandle: 'JulianoSinaj',
-    /** Full profile URL, e.g. 'https://www.linkedin.com/in/your-handle'. */
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/juliano-sinaj1/',
   },
 }
 
 export const navLinks = [
-  { id: 'expertise', label: 'Expertise' },
-  { id: 'solutions', label: 'Services' },
-  { id: 'projects', label: 'Work' },
-  { id: 'experience', label: 'Background' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'work', label: 'Work' },
+  { id: 'services', label: 'Services' },
+  { id: 'process', label: 'Process' },
+  { id: 'about', label: 'About' },
+  { id: 'faq', label: 'FAQ' },
 ] as const
-
-export type SectionId = (typeof navLinks)[number]['id']

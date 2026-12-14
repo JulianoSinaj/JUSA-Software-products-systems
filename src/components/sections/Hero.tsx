@@ -1,105 +1,97 @@
+import { ArrowDownRight } from 'lucide-react'
 import { useRef } from 'react'
-import { ArrowRight } from 'lucide-react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { site } from '../../data/site'
-import { HERO_DELAY, easeOut } from '../../lib/motion'
-import { WordReveal } from '../motion/WordReveal'
+import { SplitText, duration, ease, gsap, motionEnabled, padMasks, scramble, stagger, useGSAP } from '../../lib/motion'
+import { Terrain } from '../motion/Terrain'
 import { ButtonLink } from '../ui/Button'
-
-const facts = [
-  { label: 'Backend', value: '.NET 10 · FastAPI' },
-  { label: 'Mobile', value: 'React Native' },
-  { label: 'Delivery', value: 'Docker · Vercel · Render' },
-  { label: 'Data', value: 'PostgreSQL' },
-]
-
-/** Fade-up used for the supporting hero elements, timed after the headline. */
-const rise = (delay: number) => ({
-  initial: { opacity: 0, y: 18 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 1, ease: easeOut, delay: HERO_DELAY + delay },
-})
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
-  const reduce = useReducedMotion()
-  // As the hero scrolls away, its content drifts down and fades: depth.
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], [0, 160])
-  const opacity = useTransform(scrollYProgress, [0, 0.75], [1, 0])
+
+  useGSAP(
+    () => {
+      const root = ref.current
+      if (!root || !motionEnabled()) return
+      const q = gsap.utils.selector(root)
+      const title = SplitText.create(q('[data-title]'), { type: 'words,chars', mask: 'chars' })
+      padMasks(title.masks)
+      const [label, coords] = q('[data-hero-label]')
+
+      gsap
+        .timeline({ defaults: { ease: ease.out }, delay: 0.15 })
+        .set(q('[data-hero-in]'), { autoAlpha: 1 })
+        .add(scramble(label), 0.15)
+        .add(scramble(coords), 0.3)
+        .from(title.chars, { yPercent: 120, duration: duration.hero, stagger: stagger.chars * 0.8 }, 0.35)
+        .from(q('[data-hero-rule]'), { scaleX: 0, transformOrigin: '0% 50%', duration: 1.4, ease: ease.inOut }, 0.7)
+        .from(q('[data-hero-fade]'), { autoAlpha: 0, y: 24, duration: duration.reveal, stagger: stagger.items }, 1)
+
+      // Leaving: the content drifts down and dims while the terrain tilts.
+      gsap.to(q('[data-hero-content]'), {
+        yPercent: 16,
+        autoAlpha: 0,
+        ease: 'none',
+        scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: 1 },
+      })
+    },
+    { scope: ref },
+  )
 
   return (
-    <section ref={ref} id="top" className="relative flex min-h-[100svh] flex-col pt-36 pb-12 sm:pt-44">
-      <motion.div style={reduce ? undefined : { y, opacity }} className="frame flex flex-1 flex-col">
-        <motion.p
-          {...rise(0)}
-          className="meta inline-flex items-center gap-3 self-start rounded-full border border-white/10 bg-white/[0.03] py-2 pr-4 pl-3 text-muted backdrop-blur-sm"
-        >
-          <span className="relative flex size-2" aria-hidden="true">
-            <span className="absolute inset-0 animate-signal rounded-full bg-accent" />
-            <span className="relative size-2 rounded-full bg-accent shadow-[0_0_10px_rgb(245_158_11/0.8)]" />
-          </span>
-          <span className="text-ink">{site.badge.status}</span>
-          <span className="hidden text-faint sm:inline" aria-hidden="true">
-            //
-          </span>
-          <span className="hidden sm:inline">{site.badge.studio}</span>
-        </motion.p>
+    <section ref={ref} id="home" className="relative isolate overflow-hidden">
+      <Terrain className="absolute inset-0 -z-10 size-full max-md:opacity-70" />
+      <div className="terrain-grid pointer-events-none absolute inset-0 -z-10 opacity-40" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-canvas via-canvas/70 to-transparent max-md:via-canvas/80" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-canvas to-transparent" />
 
-        <h1 className="display mt-10 text-[3.1rem] leading-[0.98] text-ink sm:mt-12 sm:text-[4.75rem] lg:text-[6rem] xl:text-[6.75rem]">
-          <WordReveal
-            trigger="mount"
-            block
-            delay={HERO_DELAY + 0.1}
-            stagger={0.07}
-            lines={[
-              { text: 'Engineering robust systems.' },
-              { text: 'Crafting digital experiences.', className: 'italic text-muted' },
-            ]}
-          />
-        </h1>
+      <div data-hero-content className="frame flex min-h-[100svh] flex-col pt-28 pb-8 sm:pt-32">
+        <div className="meta flex flex-wrap items-start justify-between gap-x-8 gap-y-2">
+          <p data-hero-in className="flex items-center gap-3 text-accent">
+            <span aria-hidden="true" className="h-px w-6 bg-accent" />
+            <span data-hero-label>Full-stack developer</span>
+          </p>
+          <p data-hero-in data-hero-label className="text-muted max-sm:hidden">
+            43.6158° N — 13.5189° E
+          </p>
+        </div>
 
-        <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-10">
-          <motion.div {...rise(0.75)} className="lg:col-span-5">
-            <p className="max-w-md text-base leading-[1.75] text-muted sm:text-[17px]">
-              <span className="text-ink">
-                {site.name} is the independent studio of {site.founder}.
-              </span>{' '}
-              Backend systems in .NET and FastAPI, web interfaces in React and mobile apps in React Native — shipped with
-              Docker and built to keep running long after launch.
+        <div className="my-auto py-16">
+          <h1 data-hero-in className="display text-[clamp(3.25rem,10.5vw,9.75rem)] leading-[0.92] tracking-[-0.06em]">
+            <span data-title className="block">
+              Redefining the Art of
+            </span>
+            <span data-title className="voice block text-accent lg:pl-[1.92em]">
+              Engineering
+            </span>
+          </h1>
+
+          <div className="mt-12 grid gap-10 md:grid-cols-12 md:items-end">
+            <p data-hero-fade data-hero-in className="max-w-md text-lg leading-[1.6] text-muted md:col-span-6 lg:col-span-5 lg:col-start-2 lg:text-xl">
+              I’m Juliano Sinaj, a remote full-stack developer who can take your product from first idea to production.
+              From backend architecture and APIs to web and mobile interfaces, cloud delivery, and IoT, I bring the
+              pieces together and adapt to the needs of your project.
             </p>
-            <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-4">
-              <ButtonLink href="#projects">
-                Explore the work
-                <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+            <div data-hero-fade data-hero-in className="flex flex-wrap gap-3 md:col-span-6 md:justify-self-end lg:col-span-5 lg:col-start-8">
+              <ButtonLink href="#work" variant="accent" className="min-h-14 px-7">
+                See the work
+                <ArrowDownRight className="size-4" aria-hidden="true" />
               </ButtonLink>
-              <ButtonLink href="#contact" variant="secondary">
+              <ButtonLink href="#contact" variant="outline" className="min-h-14 px-7">
                 Start a project
               </ButtonLink>
             </div>
-          </motion.div>
-
-          <motion.dl {...rise(0.9)} className="grid grid-cols-2 gap-x-8 gap-y-8 self-end lg:col-span-4 lg:col-start-9">
-            {facts.map((fact) => (
-              <div key={fact.label} className="border-t border-line pt-4">
-                <dt className="meta text-faint">{fact.label}</dt>
-                <dd className="mt-2.5 text-sm text-ink">{fact.value}</dd>
-              </div>
-            ))}
-          </motion.dl>
+          </div>
         </div>
 
-        <motion.a
-          {...rise(1.1)}
-          href="#expertise"
-          className="meta mt-auto hidden items-center gap-4 self-start pt-16 text-faint transition-colors hover:text-ink sm:inline-flex"
-        >
-          <span className="relative h-10 w-px overflow-hidden bg-line">
-            <span className="absolute inset-0 animate-scroll-cue bg-accent" />
-          </span>
-          Scroll
-        </motion.a>
-      </motion.div>
+        <div>
+          <div data-hero-rule className="h-px bg-line" />
+          <div data-hero-fade data-hero-in className="meta flex items-center justify-between gap-6 pt-5 text-faint">
+            <a href="#work" className="inline-flex min-h-11 items-center gap-4 transition-colors hover:text-ink">
+              Plan · Design · Build
+            </a>
+            <span className="max-sm:hidden">Architecture · Interface · Deployment</span>
+          </div>
+        </div>
+      </div>
     </section>
   )
 }
