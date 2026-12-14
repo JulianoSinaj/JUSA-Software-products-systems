@@ -1,9 +1,7 @@
-import { useId, useRef, useState, type ChangeEvent, type FocusEvent, type FormEvent, type ReactNode } from 'react'
-import { ArrowRight, ChevronDown, CircleAlert, LoaderCircle } from 'lucide-react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowRight, ChevronDown, LoaderCircle } from 'lucide-react'
+import { useEffect, useId, useRef, useState, type ChangeEvent, type FocusEvent, type FormEvent, type ReactNode } from 'react'
 import { site } from '../../data/site'
 import {
-  MESSAGE_MAX,
   deliverContact,
   emptyContact,
   topics,
@@ -12,146 +10,126 @@ import {
   type ContactValues,
   type DeliveryResult,
 } from '../../lib/contact'
-import { easeInOut, easeOut } from '../../lib/motion'
 import { cn } from '../../lib/cn'
+import { ease, gsap, motionEnabled, useGSAP } from '../../lib/motion'
 import { Button } from '../ui/Button'
 
 type Status = { state: 'idle' } | { state: 'submitting' } | { state: 'sent'; result: DeliveryResult } | { state: 'failed' }
 
-const fieldOrder: ContactField[] = ['name', 'email', 'company', 'topic', 'message']
+type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
 
-/* Controls carry `placeholder=" "` so :placeholder-shown tells the
-   label whether the field is empty, without any extra state. */
+const fieldOrder: ContactField[] = ['name', 'email', 'company', 'topic', 'timeline', 'message']
+
 const controlClass =
-  'peer w-full rounded-xl border bg-canvas/60 px-4 text-[15px] text-ink outline-none placeholder:text-transparent ' +
-  'transition-[border-color,background-color,box-shadow] duration-300 ' +
-  'hover:border-white/20 focus:border-accent/60 focus:bg-canvas focus:shadow-[0_0_0_4px_rgb(245_158_11/0.08)]'
+  'mt-2 min-h-12 w-full rounded-none border-b bg-transparent py-2 text-lg text-ink outline-none ' +
+  'transition-colors duration-300 placeholder:text-faint/80 hover:border-ink/40 focus-visible:outline-none'
 
-/* Label rests inside the field and floats to the top edge, shrinking,
-   on focus or once the field has a value. */
-const labelBase =
-  'pointer-events-none absolute left-4 origin-left text-[15px] text-faint ' +
-  'transition-[top,translate,scale,color] duration-300 ease-out-soft ' +
-  'peer-focus:top-2.5 peer-focus:translate-y-0 peer-focus:scale-[0.78] peer-focus:text-accent ' +
-  'peer-[:not(:placeholder-shown)]:top-2.5 peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:scale-[0.78] peer-[:not(:placeholder-shown)]:text-muted'
-const labelFloated = 'top-2.5 translate-y-0 scale-[0.78] text-muted'
-
-interface FieldProps {
+function Field({
+  id,
+  label,
+  error,
+  wide,
+  required,
+  children,
+}: {
   id: string
   label: string
-  optional?: boolean
   error?: string
-  /** Text areas rest their label at the top instead of centred. */
-  multiline?: boolean
-  /** Force the floated label (selects, which have no placeholder state). */
-  floated?: boolean
-  hint?: ReactNode
+  wide?: boolean
+  required?: boolean
   children: ReactNode
-}
-
-function Field({ id, label, optional, error, multiline, floated, hint, children }: FieldProps) {
+}) {
   return (
-    <div>
+    <div className={cn('field', wide && 'sm:col-span-2')}>
+      <label htmlFor={id} className="meta flex justify-between text-faint">
+        {label}
+        {required && (
+          <>
+            <span aria-hidden="true" className="text-muted">
+              *
+            </span>
+            <span className="sr-only">Required</span>
+          </>
+        )}
+      </label>
       <div className="relative">
         {children}
-        <label
-          htmlFor={id}
-          className={cn(labelBase, floated ? labelFloated : multiline ? 'top-4' : 'top-1/2 -translate-y-1/2')}
-        >
-          {label}
-          {optional && <span className="ml-1.5 text-faint">(optional)</span>}
-        </label>
+        <span aria-hidden="true" className="field-line" />
       </div>
-      <div className="mt-1.5 flex min-h-5 items-start justify-between gap-3 text-xs">
-        <AnimatePresence initial={false}>
-          {error && (
-            <motion.p
-              id={`${id}-error`}
-              initial={{ opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.25 }}
-              className="flex items-center gap-1.5 text-danger"
-            >
-              <CircleAlert className="size-3.5 shrink-0" aria-hidden="true" />
-              {error}
-            </motion.p>
-          )}
-        </AnimatePresence>
-        {hint}
-      </div>
+      {error && (
+        <p id={`${id}-error`} className="mt-2 text-sm text-accent">
+          {error}
+        </p>
+      )}
     </div>
   )
 }
 
-/** Drawn check with two expanding rings — the "it's done" moment. */
-function SuccessMark() {
+/** The confirmation mark draws itself in with a clip-path wipe. */
+function SentMark() {
+  const ref = useRef<SVGSVGElement>(null)
+  useGSAP(
+    () => {
+      if (!motionEnabled()) return
+      gsap
+        .timeline({ defaults: { ease: ease.out } })
+        .from(ref.current, { scale: 0.6, autoAlpha: 0, duration: 0.6 })
+        .from('[data-check]', { clipPath: 'inset(0 100% 0 0)', duration: 0.7 }, 0.25)
+    },
+    { scope: ref },
+  )
   return (
-    <div className="relative flex size-20 items-center justify-center">
-      {[0.45, 0.7].map((delay) => (
-        <motion.span
-          key={delay}
-          aria-hidden="true"
-          className="absolute inset-0 rounded-full border border-accent/60"
-          initial={{ scale: 0.7, opacity: 0.9 }}
-          animate={{ scale: 2.1, opacity: 0 }}
-          transition={{ duration: 1.4, ease: easeOut, delay }}
-        />
-      ))}
-      <svg viewBox="0 0 80 80" className="size-20" aria-hidden="true">
-        <motion.circle
-          cx="40"
-          cy="40"
-          r="38"
-          fill="rgb(245 158 11 / 0.06)"
-          stroke="rgb(245 158 11 / 0.9)"
-          strokeWidth="1.5"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 0.8, ease: easeInOut }}
-          style={{ rotate: -90, transformOrigin: '50% 50%' }}
-        />
-        <motion.path
-          d="M27 41 l9 9 l18 -20"
-          fill="none"
-          stroke="#ededef"
-          strokeWidth="2.25"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 0.45, ease: easeOut, delay: 0.6 }}
-        />
-      </svg>
-    </div>
+    <svg ref={ref} viewBox="0 0 64 64" className="size-16" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-accent" />
+      <path data-check d="M20 33 l8 8 l16 -18" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" />
+    </svg>
   )
 }
 
 export function ContactForm() {
   const uid = useId()
   const formRef = useRef<HTMLFormElement>(null)
+  const successRef = useRef<HTMLHeadingElement>(null)
+  const consentRef = useRef<HTMLInputElement>(null)
   const [values, setValues] = useState<ContactValues>(emptyContact)
   const [touched, setTouched] = useState<Partial<Record<ContactField, boolean>>>({})
   const [honeypot, setHoneypot] = useState('')
+  const [consentAccepted, setConsentAccepted] = useState(false)
   const [status, setStatus] = useState<Status>({ state: 'idle' })
 
   const errors = validateContact(values)
   const shown = (field: ContactField) => (touched[field] ? errors[field] : undefined)
-  const id = (field: string) => `${uid}-${field}`
+  const id = (field: ContactField) => `${uid}-${field}`
 
-  const onChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = event.target
-    setValues((current) => ({ ...current, [name]: value }))
-    if (status.state === 'failed') setStatus({ state: 'idle' })
-  }
+  // The form is replaced on success, so move focus to the confirmation.
+  useEffect(() => {
+    if (status.state === 'sent') successRef.current?.focus()
+  }, [status.state])
 
-  const onBlur = (event: FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setTouched((current) => ({ ...current, [event.target.name]: true }))
-  }
+  /** Everything a control needs, keyed by its field name. */
+  const control = (field: ContactField) => ({
+    id: id(field),
+    name: field,
+    value: values[field],
+    onChange: (event: ChangeEvent<Control>) => {
+      const { value } = event.target
+      setValues((current) => ({ ...current, [field]: value }))
+      if (status.state === 'failed') setStatus({ state: 'idle' })
+    },
+    onBlur: (_event: FocusEvent<Control>) => setTouched((current) => ({ ...current, [field]: true })),
+    className: cn(controlClass, shown(field) ? 'border-accent' : 'border-white/20'),
+    'aria-invalid': shown(field) ? (true as const) : undefined,
+    'aria-describedby': shown(field) ? `${id(field)}-error` : undefined,
+  })
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    setTouched({ name: true, email: true, company: true, topic: true, message: true })
+    if (!consentAccepted) {
+      consentRef.current?.focus()
+      return
+    }
+
+    setTouched(Object.fromEntries(fieldOrder.map((field) => [field, true])))
 
     const firstInvalid = fieldOrder.find((field) => errors[field])
     if (firstInvalid) {
@@ -167,8 +145,7 @@ export function ContactForm() {
 
     setStatus({ state: 'submitting' })
     try {
-      const result = await deliverContact(values)
-      setStatus({ state: 'sent', result })
+      setStatus({ state: 'sent', result: await deliverContact(values) })
     } catch {
       setStatus({ state: 'failed' })
     }
@@ -177,229 +154,120 @@ export function ContactForm() {
   const reset = () => {
     setValues(emptyContact)
     setTouched({})
+    setConsentAccepted(false)
     setStatus({ state: 'idle' })
   }
 
+  if (status.state === 'sent') {
+    const mail = status.result.via === 'mail-client'
+    return (
+      <div role="status" className="flex min-h-[32rem] flex-col items-center justify-center text-center">
+        <SentMark />
+        <h3 ref={successRef} tabIndex={-1} className="display mt-8 text-5xl">
+          {mail ? 'Ready to send.' : 'Request received.'}
+        </h3>
+        <p className="mx-auto mt-5 max-w-md leading-7 text-muted">
+          {mail
+            ? 'Your mail app has opened with your request filled in. Send it from there to complete it.'
+            : 'Thank you. I will review your details and email you within one business day to discuss your project.'}
+        </p>
+        <button type="button" onClick={reset} className="meta mt-10 min-h-11 text-faint underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-accent">
+          Send another request
+        </button>
+      </div>
+    )
+  }
+
   const submitting = status.state === 'submitting'
-  const ariaFor = (field: ContactField) => ({
-    'aria-invalid': shown(field) ? (true as const) : undefined,
-    'aria-describedby': shown(field) ? `${id(field)}-error` : undefined,
-  })
-  const borderFor = (field: ContactField) => (shown(field) ? 'border-danger/60' : 'border-white/[0.08]')
 
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      {status.state === 'sent' ? (
-        <motion.div
-          key="sent"
-          role="status"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.6, ease: easeOut }}
-          className="flex min-h-[36rem] flex-col items-center justify-center px-8 py-16 text-center"
-        >
-          <SuccessMark />
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: easeOut, delay: 0.75 }}
-            className="flex flex-col items-center"
-          >
-            <h3 className="display mt-10 text-4xl text-ink">
-              {status.result.via === 'mail-client' ? 'Ready to send' : 'Message received'}
-            </h3>
-            <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-muted">
-              {status.result.via === 'mail-client'
-                ? 'Your mail app has opened with the inquiry filled in. Send it from there to complete the request.'
-                : `Thank you, ${values.name.trim().split(' ')[0]}. Your inquiry has been delivered and a reply will follow by email.`}
-            </p>
-            <Button type="button" variant="secondary" size="sm" className="mt-10" onClick={reset}>
-              Send another message
-            </Button>
-          </motion.div>
-        </motion.div>
-      ) : (
-        <motion.form
-          key="form"
-          ref={formRef}
-          onSubmit={onSubmit}
-          noValidate
-          exit={{ opacity: 0, y: -12, filter: 'blur(6px)' }}
-          transition={{ duration: 0.4, ease: easeOut }}
-          className="p-7 sm:p-10"
-        >
-          <p className="meta mb-8 flex items-center justify-between text-faint">
-            New inquiry
-            <span className="text-muted">{site.name} Studio</span>
-          </p>
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-x-8 gap-y-9 sm:grid-cols-2">
+      <Field id={id('name')} label="Full name" error={shown('name')} required>
+        <input {...control('name')} type="text" autoComplete="name" required />
+      </Field>
+      <Field id={id('email')} label="Email" error={shown('email')} required>
+        <input {...control('email')} type="email" autoComplete="email" required />
+      </Field>
+      <Field id={id('company')} label="Company (optional)" wide>
+        <input {...control('company')} type="text" autoComplete="organization" />
+      </Field>
+      <Field id={id('topic')} label="What type of project?" wide>
+        <select {...control('topic')} className={cn(control('topic').className, 'appearance-none pr-8')}>
+          {topics.map((topic) => (
+            <option key={topic} value={topic} className="bg-canvas">
+              {topic}
+            </option>
+          ))}
+        </select>
+        <ChevronDown className="pointer-events-none absolute right-0 bottom-4 size-4 text-faint" aria-hidden="true" />
+      </Field>
+      <Field id={id('timeline')} label="Project timeline (optional)" wide>
+        <input {...control('timeline')} type="text" placeholder="e.g. 8–12 weeks" />
+      </Field>
+      <Field id={id('message')} label="Project details (optional)" error={shown('message')} wide>
+        <textarea {...control('message')} rows={3} className={cn(control('message').className, 'resize-y leading-relaxed')} />
+      </Field>
 
-          <div className="grid gap-x-4 gap-y-2 sm:grid-cols-2">
-            <Field id={id('name')} label="Name" error={shown('name')}>
-              <input
-                id={id('name')}
-                name="name"
-                type="text"
-                autoComplete="name"
-                placeholder=" "
-                value={values.name}
-                onChange={onChange}
-                onBlur={onBlur}
-                className={cn(controlClass, 'h-14 pt-5', borderFor('name'))}
-                {...ariaFor('name')}
-              />
-            </Field>
+      {/* Honeypot: hidden from people and assistive tech, visible to bots. */}
+      <div className="hidden" aria-hidden="true">
+        <label>
+          Leave this field empty
+          <input tabIndex={-1} autoComplete="off" value={honeypot} onChange={(event) => setHoneypot(event.target.value)} />
+        </label>
+      </div>
 
-            <Field id={id('email')} label="Work email" error={shown('email')}>
-              <input
-                id={id('email')}
-                name="email"
-                type="email"
-                autoComplete="email"
-                placeholder=" "
-                value={values.email}
-                onChange={onChange}
-                onBlur={onBlur}
-                className={cn(controlClass, 'h-14 pt-5', borderFor('email'))}
-                {...ariaFor('email')}
-              />
-            </Field>
-
-            <Field id={id('company')} label="Company" optional>
-              <input
-                id={id('company')}
-                name="company"
-                type="text"
-                autoComplete="organization"
-                placeholder=" "
-                value={values.company}
-                onChange={onChange}
-                onBlur={onBlur}
-                className={cn(controlClass, 'h-14 pt-5', 'border-white/[0.08]')}
-              />
-            </Field>
-
-            <Field id={id('topic')} label="Project type" error={shown('topic')} floated={Boolean(values.topic)}>
-              <select
-                id={id('topic')}
-                name="topic"
-                value={values.topic}
-                onChange={onChange}
-                onBlur={onBlur}
-                className={cn(controlClass, 'h-14 appearance-none pt-5 pr-10', borderFor('topic'))}
-                {...ariaFor('topic')}
-              >
-                <option value="" disabled hidden />
-                {topics.map((topic) => (
-                  <option key={topic} value={topic} className="bg-surface text-ink">
-                    {topic}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-faint transition-transform duration-300 peer-focus:rotate-180 peer-focus:text-accent"
-                aria-hidden="true"
-              />
-            </Field>
-
-            <div className="sm:col-span-2">
-              <Field
-                id={id('message')}
-                label="Tell me about the project"
-                multiline
-                error={shown('message')}
-                hint={
-                  <span
-                    className={cn(
-                      'ml-auto shrink-0 font-mono text-[11px] tabular-nums',
-                      values.message.length > MESSAGE_MAX ? 'text-danger' : 'text-faint',
-                    )}
-                  >
-                    {values.message.length} / {MESSAGE_MAX}
-                  </span>
-                }
-              >
-                <textarea
-                  id={id('message')}
-                  name="message"
-                  rows={5}
-                  placeholder=" "
-                  value={values.message}
-                  onChange={onChange}
-                  onBlur={onBlur}
-                  className={cn(controlClass, 'resize-y pt-8 pb-3 leading-relaxed', borderFor('message'))}
-                  {...ariaFor('message')}
-                />
-              </Field>
-            </div>
-          </div>
-
-          {/* Honeypot: hidden from people and assistive tech, visible to bots. */}
-          <div className="hidden" aria-hidden="true">
-            <label>
-              Leave this field empty
-              <input tabIndex={-1} autoComplete="off" value={honeypot} onChange={(event) => setHoneypot(event.target.value)} />
-            </label>
-          </div>
-
-          <AnimatePresence>
-            {status.state === 'failed' && (
-              <motion.p
-                role="alert"
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                className="overflow-hidden"
-              >
-                <span className="mt-4 flex items-start gap-2.5 rounded-xl border border-danger/30 bg-danger/[0.06] px-4 py-3 text-sm leading-relaxed text-ink">
-                  <CircleAlert className="mt-0.5 size-4 shrink-0 text-danger" aria-hidden="true" />
-                  <span>
-                    Your message could not be sent and nothing was lost — it is still in the form. Try again, or reach
-                    out directly on{' '}
-                    <a
-                      href={site.links.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="underline decoration-line-strong underline-offset-4 hover:decoration-current"
-                    >
-                      GitHub
-                    </a>
-                    .
-                  </span>
-                </span>
-              </motion.p>
-            )}
-          </AnimatePresence>
-
-          <div className="mt-8 flex flex-col-reverse gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-[28ch] text-xs leading-relaxed text-faint">Your details are used only to reply to this inquiry.</p>
-            <Button type="submit" disabled={submitting} className="w-full sm:w-auto">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={submitting ? 'sending' : 'idle'}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.2 }}
-                  className="inline-flex items-center gap-2.5"
-                >
-                  {submitting ? (
-                    <>
-                      <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
-                      Sending…
-                    </>
-                  ) : (
-                    <>
-                      Send inquiry
-                      <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
-                    </>
-                  )}
-                </motion.span>
-              </AnimatePresence>
-            </Button>
-          </div>
-        </motion.form>
+      {status.state === 'failed' && (
+        <p role="alert" className="border-l-2 border-accent bg-accent/10 px-4 py-3 text-sm leading-relaxed sm:col-span-2">
+          Your request could not be sent. It is still in the form: try again, or reach out on{' '}
+          <a href={site.links.github} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+            GitHub
+          </a>
+          .
+        </p>
       )}
-    </AnimatePresence>
+
+      <label htmlFor={`${uid}-consent`} className="flex items-start gap-3 text-sm leading-6 text-muted sm:col-span-2">
+        <input
+          ref={consentRef}
+          id={`${uid}-consent`}
+          name="consent"
+          type="checkbox"
+          required
+          checked={consentAccepted}
+          onChange={(event) => {
+            setConsentAccepted(event.target.checked)
+            if (status.state === 'failed') setStatus({ state: 'idle' })
+          }}
+          className="mt-1 size-4 shrink-0 accent-accent"
+        />
+        <span>
+          <span aria-hidden="true" className="mr-1 text-xs text-accent">
+            *
+          </span>
+          I agree that my contact and project details may be used to respond to this inquiry. I will not include
+          passwords or other sensitive credentials.
+        </span>
+      </label>
+
+      <Button
+        type="submit"
+        variant="accent"
+        disabled={submitting || !consentAccepted}
+        aria-busy={submitting}
+        className="mt-2 min-h-14 sm:col-span-2"
+      >
+        {submitting ? (
+          <>
+            <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+            Sending
+          </>
+        ) : (
+          <>
+            Start a project
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </>
+        )}
+      </Button>
+    </form>
   )
 }

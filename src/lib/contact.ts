@@ -5,23 +5,30 @@ export interface ContactValues {
   email: string
   company: string
   topic: string
+  timeline: string
   message: string
 }
 
 export type ContactField = keyof ContactValues
 export type ContactErrors = Partial<Record<ContactField, string>>
 
-export const emptyContact: ContactValues = { name: '', email: '', company: '', topic: '', message: '' }
-
 export const topics = [
-  'Full-stack web & API architecture',
-  'Cloud deployment & DevOps',
-  'Mobile application',
-  'Hardware & IoT integration',
-  'Something else',
+  'MVP development',
+  'Full-scale platform',
+  'Optimization and scaling',
+  'Ongoing team support',
+  'Security and infrastructure',
 ]
 
-export const MESSAGE_MIN = 20
+export const emptyContact: ContactValues = {
+  name: '',
+  email: '',
+  company: '',
+  topic: topics[0],
+  timeline: '',
+  message: '',
+}
+
 export const MESSAGE_MAX = 2000
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -38,11 +45,7 @@ export function validateContact(values: ContactValues): ContactErrors {
   if (!email) errors.email = 'Enter your email address.'
   else if (!EMAIL_PATTERN.test(email)) errors.email = 'Enter a valid email, like name@company.com.'
 
-  if (!values.topic) errors.topic = 'Choose what the project is about.'
-
-  if (!message) errors.message = 'Describe the project in a few sentences.'
-  else if (message.length < MESSAGE_MIN) errors.message = `Add a little more detail (at least ${MESSAGE_MIN} characters).`
-  else if (message.length > MESSAGE_MAX) errors.message = `Keep the message under ${MESSAGE_MAX} characters.`
+  if (message.length > MESSAGE_MAX) errors.message = `Keep the message under ${MESSAGE_MAX} characters.`
 
   return errors
 }
@@ -77,13 +80,17 @@ export async function deliverContact(values: ContactValues): Promise<DeliveryRes
   }
 
   if (site.email) {
-    const subject = `${site.name} inquiry — ${values.topic}`
+    const subject = `${site.studio} inquiry — ${values.topic}`
+    const company = values.company.trim()
+    const timeline = values.timeline.trim()
     const body = [
       values.message.trim(),
-      '',
-      `— ${values.name.trim()}${values.company.trim() ? `, ${values.company.trim()}` : ''}`,
+      timeline && `Timeline: ${timeline}`,
+      `— ${values.name.trim()}${company ? `, ${company}` : ''}`,
       values.email.trim(),
-    ].join('\n')
+    ]
+      .filter(Boolean)
+      .join('\n\n')
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     return { via: 'mail-client' }
   }

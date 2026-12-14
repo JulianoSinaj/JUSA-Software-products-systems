@@ -1,10 +1,8 @@
-# JUSA — Enterprise Software & Engineering Excellence
+# JUSA — Juliano Sinaj, Full-Stack Developer
 
-Corporate showcase and engineering portfolio for **JUSA**, founded by Juliano Sinaj
-(Full-Stack Software Developer & Web Design Engineer).
-
-Single-page site built with **React 19 + Vite 8 + TypeScript + Tailwind CSS v4**, **Framer Motion** for animation,
-**Lenis** for smooth scrolling, and Lucide icons.
+Single-page portfolio for Juliano Sinaj (JUSA), built with **React 19 + Vite 8 + TypeScript + Tailwind CSS v4**
+with GSAP (ScrollTrigger, SplitText, ScrambleText), Lenis smooth scrolling, Radix Dialog and Lucide icons.
+The design system and motion spec live in [`DESIGN.md`](DESIGN.md); the original layout comes from the Superdesign draft in [`docs/redesign`](docs/redesign/PLAN.md).
 
 ## Quick start
 
@@ -32,80 +30,42 @@ the matching links are not rendered and the contact form reports that it could n
 
 ```
 index.html                     Document shell, meta and Open Graph tags
-vite.config.ts                 Vite + React + Tailwind plugins
 src/
-  main.tsx                     React entry
   App.tsx                      Page composition (header → sections → footer)
   index.css                    Tailwind import, design tokens (@theme), shared utilities
-  data/                        All copy and content — edit here, not in components
-    site.ts                    Brand, founder, contact links, nav items
-    expertise.ts               Stack matrix and engineering principles
-    solutions.ts               The four enterprise solution pillars
-    projects.ts                Featured projects, live and repository links
-    experience.ts              Professional timeline
+  data/                        All copy lists — site, projects, services, process,
+                               stack, experience, stats, FAQ
   lib/
     cn.ts                      Class-name joiner
+    motion.ts                  GSAP plugins, named eases, durations, data-attribute reveals
     contact.ts                 Form validation rules and delivery (endpoint → mailto)
-  lib/motion.ts                Easing curves, springs, intro/hero timing
-  hooks/
-    useActiveSection.ts        Marks the nav link for the section in view
-    useScrolled.ts             Shrinks the header once the page scrolls
-    useFinePointer.ts          Gates pointer effects (mouse only, no reduced motion)
   components/
-    motion/                    SmoothScroll (Lenis), Ambient (background light),
-                               Intro (opening curtain), WordReveal, TiltCard, Magnetic
-    layout/                    Header (desktop nav + mobile menu), Footer
-    sections/                  Hero, Expertise, Solutions (Services), Projects (Work),
-                               ProjectArt, Experience (Background), Contact, ContactForm
-    ui/                        Button, Tag, Logo, BrandMark (JS monogram badge), StatusDot,
-                               Reveal, SectionHeading, BrandIcons
+    layout/                    Header (with mobile menu), Footer
+    sections/                  Hero, Projects, Services, Process, Stack, About, Faq, Contact
+    sections/Marquee.tsx       Scroll-driven type band
+    motion/                    Terrain (WebGL hero field), SmoothScroll (Lenis), Cursor
+    ui/                        Button (magnetic), Mark, SectionIntro
+  hooks/useActiveSection.ts    Highlights the current section in the header
+public/work/                   Project screenshots (desktop and phone)
 ```
 
 ## Design tokens
 
-Tailwind v4 is configured in CSS, so there is no `tailwind.config.js`. The theme lives in the
-`@theme` block of [`src/index.css`](src/index.css); each token generates utilities
-(`bg-canvas`, `text-muted`, `border-line`, `font-serif`, ...).
+Tailwind v4 is configured in CSS, so there is no `tailwind.config.js`. The theme lives in the `@theme` block of
+[`src/index.css`](src/index.css). The `-on-light` colours are for the light Projects section.
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `canvas` | `#0a0a0c` | Page background (warm charcoal) |
-| `surface` | `#121216` | Cards and the form panel |
-| `ink` | `#ededef` | Primary text |
-| `muted` | `#9898a0` | Secondary text and metadata |
-| `faint` | `#808088` | Tertiary labels (still 4.5:1 on `surface`) |
-| `line` | `white / 8%` | Hairline borders |
-| `accent` | `#f59e0b` | Amber. Active states, indicator dots and hover feedback only |
+Type: **Mona Sans** for headlines and body, **Newsreader** italic for headline accents, **IBM Plex Mono** for
+labels. All fonts are self-hosted via Fontsource.
 
-Type: **Instrument Serif** for display headings (`display` utility), **Inter** for body text,
-**Geist Mono** for small uppercase metadata (`meta` utility). All fonts are self-hosted via Fontsource.
+Motion respects `prefers-reduced-motion`: reveals and smooth scrolling are off, and the terrain stays still.
 
-Other utilities in `index.css`: `frame` (page measure and gutters), `link-line` / `link-line-rest`
-(drawn underlines), `sweep-border` (amber arc that circles a button on hover), `tag` (hover-lift badge),
-`.tilt-card` (pointer-following inner light), `.grain` (film grain).
-
-## Motion
-
-| Effect | Where | Notes |
-| --- | --- | --- |
-| Opening curtain | `motion/Intro.tsx` | Once per browser session (`sessionStorage`) |
-| Word-by-word headline reveal | `motion/WordReveal.tsx` | Hero on load; section titles on scroll |
-| Smooth scroll + eased anchor links | `motion/SmoothScroll.tsx` | Lenis, offset for the fixed header |
-| Ambient light + cursor glow | `motion/Ambient.tsx` | Drift is pure CSS; glow follows the cursor on a spring |
-| 3D tilt, amber border, preview parallax | `motion/TiltCard.tsx` | Expertise and project bento cards |
-| Magnetic buttons + border sweep | `motion/Magnetic.tsx`, `ui/Button.tsx` | All buttons by default (`magnetic={false}` to opt out) |
-| Shrinking header, sliding nav dot, scroll progress | `layout/Header.tsx` | |
-| Floating labels, animated success | `sections/ContactForm.tsx` | |
-
-Every effect respects `prefers-reduced-motion`: the intro, Lenis and parallax are skipped,
-pointer effects switch off, and reveals fall back to plain fades. Pointer effects also stay off on touch devices.
+Reveals are driven by data attributes handled in `useSectionMotion`: `data-split` (headline lines),
+`data-scramble` (mono labels), `data-reveal`, `data-reveal-group` / `data-reveal-item`, `data-rule`.
+Content is only pre-hidden when `html.has-motion` is set, so it stays visible without JavaScript.
 
 ## Editing content
 
-- **Add a project:** append an entry to `src/data/projects.ts`. Set `liveUrl` and/or `repoUrl`
-  for public links, or `accessNote` for private work.
-- **Project screenshots:** each case study shows an illustrated preview (`art`) until you add a real
-  image. Put the file in `public/projects/` and set `image: '/projects/krox.jpg'`; 16:10 works best.
+- **Add a project:** append an entry to `src/data/projects.ts`. Add screenshots to `public/work/` and set `shot`, or describe the system with `flow`.
 - **Change the nav:** edit `navLinks` in `src/data/site.ts`; each `id` must match a section `id`.
 
 ## Deployment

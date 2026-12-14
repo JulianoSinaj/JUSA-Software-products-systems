@@ -1,41 +1,42 @@
-import { MotionConfig } from 'framer-motion'
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
-import { Ambient } from './components/motion/Ambient'
-import { Intro } from './components/motion/Intro'
+import { Cursor } from './components/motion/Cursor'
 import { SmoothScroll } from './components/motion/SmoothScroll'
+import { About } from './components/sections/About'
 import { Contact } from './components/sections/Contact'
-import { Experience } from './components/sections/Experience'
-import { Expertise } from './components/sections/Expertise'
+import { Faq } from './components/sections/Faq'
 import { Hero } from './components/sections/Hero'
+import { Marquee } from './components/sections/Marquee'
+import { Process } from './components/sections/Process'
 import { Projects } from './components/sections/Projects'
-import { Solutions } from './components/sections/Solutions'
+import { Services } from './components/sections/Services'
+import { Stack } from './components/sections/Stack'
 
 export default function App() {
   return (
-    // "user": transform animations are skipped for visitors who ask for
-    // reduced motion; opacity fades still run so nothing pops in harshly.
-    <MotionConfig reducedMotion="user">
+    <>
       <SmoothScroll />
-      <Ambient />
-      <Intro />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:border focus:border-line-strong focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:text-ink"
+        className="meta fixed top-3 left-4 z-[70] -translate-y-24 rounded-full bg-ink px-5 py-3 text-canvas transition-[translate] duration-300 focus:translate-y-0"
       >
         Skip to content
       </a>
       <Header />
-      <main id="main">
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <Expertise />
-        <Solutions />
         <Projects />
-        <Experience />
+        <Services />
+        <Process />
+        <Marquee />
+        <Stack />
+        <About />
+        <Faq />
         <Contact />
       </main>
       <Footer />
+      <Cursor />
       <div className="grain" aria-hidden="true" />
-    </MotionConfig>
+    </>
   )
 }

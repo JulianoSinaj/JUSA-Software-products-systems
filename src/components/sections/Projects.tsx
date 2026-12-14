@@ -1,210 +1,205 @@
-import { ArrowUpRight, Lock } from 'lucide-react'
-import { motion, useTransform } from 'framer-motion'
+import { ArrowUpRight, Plus } from 'lucide-react'
+import { useCallback, useRef, useState } from 'react'
 import { projects, type Project } from '../../data/projects'
-import { site } from '../../data/site'
-import { easeInOut, easeOut } from '../../lib/motion'
+import { useRail } from '../../hooks/useRail'
 import { cn } from '../../lib/cn'
-import { GithubIcon } from '../ui/BrandIcons'
-import { Magnetic } from '../motion/Magnetic'
-import { TiltCard, useTilt } from '../motion/TiltCard'
-import { Reveal } from '../ui/Reveal'
-import { SectionHeading } from '../ui/SectionHeading'
-import { StatusDot } from '../ui/StatusDot'
-import { Tag } from '../ui/Tag'
-import { ProjectArt } from './ProjectArt'
+import { ease, gsap, motionEnabled, useGSAP, useSectionMotion } from '../../lib/motion'
+import { ButtonLink } from '../ui/Button'
+import { RailNav } from '../ui/RailNav'
+import { SectionIntro } from '../ui/SectionIntro'
+import { ProjectSheet } from './ProjectSheet'
+import { isCode, ProjectVisual } from './ProjectVisual'
 
-/**
- * Bento placement on the 12-column desktop grid — widths alternate so
- * no two rows line up, and every preview keeps its 16:10 proportions:
- *   ┌────────── KROX (7) ──────────┐┌─── Maria Maria (5) ───┐
- *   ┌── Vehicle App (5) ──┐┌──────── School Library (7) ─────┐
- *   ┌───────────────────── GitHub banner (12) ──────────────────┐
- */
-type Layout = 'feature' | 'compact'
-const layouts: { layout: Layout; cell: string }[] = [
-  { layout: 'feature', cell: 'lg:col-span-7' },
-  { layout: 'compact', cell: 'lg:col-span-5' },
-  { layout: 'compact', cell: 'lg:col-span-5' },
-  { layout: 'feature', cell: 'lg:col-span-7' },
-]
-
-const hostOf = (url: string) => new URL(url).host
-
-/**
- * The preview window. On scroll-in it wipes open from the bottom while
- * the art settles from a slight zoom; on hover it zooms in and drifts
- * against the card's tilt for parallax depth.
- */
-function ProjectMedia({ project, className }: { project: Project; className?: string }) {
-  const { px, py } = useTilt()
-  const x = useTransform(px, [-0.5, 0.5], [18, -18])
-  const y = useTransform(py, [-0.5, 0.5], [14, -14])
-
+/** A project as a mobile card: picture on top, name, and a cue to open it. */
+function ProjectCard({ project, index, onOpen, cardRef }: { project: Project; index: number; onOpen: () => void; cardRef: (node: HTMLButtonElement | null) => void }) {
+  const code = project.href ? isCode(project.href) : false
   return (
-    <motion.div
-      className={cn('relative overflow-hidden rounded-[0.9rem] border border-white/[0.06] bg-canvas', className)}
-      initial={{ clipPath: 'inset(100% 0% 0% 0% round 14px)' }}
-      whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 14px)' }}
-      viewport={{ once: true, margin: '0px 0px -15% 0px' }}
-      transition={{ duration: 1.2, ease: easeInOut }}
+    <button
+      ref={cardRef}
+      type="button"
+      onClick={onOpen}
+      aria-haspopup="dialog"
+      className="flex h-full w-full flex-col overflow-hidden rounded-[1.25rem] bg-canvas text-left text-ink transition-[scale] duration-150 ease-out-soft select-none [-webkit-touch-callout:none] active:scale-[0.98]"
     >
-      <motion.div className="absolute -inset-6" style={{ x, y }}>
-        <motion.div
-          className="size-full"
-          initial={{ scale: 1.25 }}
-          whileInView={{ scale: 1 }}
-          viewport={{ once: true, margin: '0px 0px -15% 0px' }}
-          transition={{ duration: 1.6, ease: easeOut }}
-        >
-          <div className="size-full transition-transform duration-[1400ms] ease-out-soft group-hover:scale-[1.07]">
-            {project.image ? (
-              <img src={project.image} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
-            ) : (
-              <ProjectArt kind={project.art} className="size-full" />
-            )}
-          </div>
-        </motion.div>
-      </motion.div>
-      {/* Bottom vignette so the card body reads as one surface. */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface/70 via-transparent to-transparent" />
-    </motion.div>
-  )
-}
-
-function ProjectLink({ href, label, project }: { href: string; label: string; project: string }) {
-  return (
-    <a href={href} target="_blank" rel="noreferrer" className="group/link inline-flex items-center gap-1.5 text-ink">
-      <span className="link-line-rest">{label}</span>
-      <ArrowUpRight
-        className="size-3.5 text-muted transition-[transform,color] duration-300 group-hover/link:translate-x-px group-hover/link:-translate-y-px group-hover/link:text-accent"
-        aria-hidden="true"
-      />
-      <span className="sr-only"> for {project} (opens in a new tab)</span>
-    </a>
-  )
-}
-
-function ProjectBody({ project, index, layout }: { project: Project; index: number; layout: Layout }) {
-  const status = project.liveUrl ? 'Live' : project.repoUrl ? 'Open source' : 'Private'
-  return (
-    <div className="flex flex-1 flex-col px-6 pt-6 pb-7 sm:px-8 sm:pb-8">
-      <div className="meta flex items-start justify-between gap-6 text-faint">
-        <span>
-          <span className="text-muted">{String(index + 1).padStart(2, '0')}</span>
-          <span className="mx-2.5 text-line-strong">/</span>
-          {project.kind}
+      {project.shot ? (
+        <span className="block aspect-[16/10] overflow-hidden border-b border-line bg-raised">
+          <img
+            src={`/work/${project.shot}.jpg`}
+            alt=""
+            width={1280}
+            height={800}
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+            className="block size-full object-cover object-top"
+          />
         </span>
-        <span className="inline-flex shrink-0 items-center gap-2">
-          {project.liveUrl ? <StatusDot /> : <span className="size-1.5 rounded-full border border-faint" aria-hidden="true" />}
-          {status}
-        </span>
-      </div>
-
-      <h3
-        className={cn(
-          'display mt-6 text-ink transition-transform duration-700 ease-out-soft group-hover:translate-x-1',
-          layout === 'feature' ? 'text-6xl sm:text-7xl' : 'text-5xl sm:text-6xl',
-        )}
-      >
-        {project.name}
-      </h3>
-      <p className="mt-4 max-w-md text-[15px] leading-[1.7] text-muted">{project.summary}</p>
-
-      <ul className="mt-6 mb-8 flex flex-wrap gap-2" aria-label="Stack">
-        {project.stack.map((item) => (
-          <li key={item}>
-            <Tag>{item}</Tag>
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-auto flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-line pt-5 text-sm">
-        {project.liveUrl && <ProjectLink href={project.liveUrl} label={hostOf(project.liveUrl)} project={project.name} />}
-        {project.repoUrl && <ProjectLink href={project.repoUrl} label="Source code" project={project.name} />}
-        {project.accessNote && (
-          <span className="inline-flex items-center gap-2 text-faint">
-            <Lock className="size-3.5" aria-hidden="true" />
-            {project.accessNote}
-          </span>
-        )}
-      </div>
-    </div>
-  )
-}
-
-function ProjectCard({ project, index, layout }: { project: Project; index: number; layout: Layout }) {
-  return (
-    <TiltCard
-      as="article"
-      max={layout === 'feature' ? 3.5 : 4.5}
-      className="flex h-full flex-col p-2"
-    >
-      <ProjectMedia project={project} className="aspect-[16/10]" />
-      <ProjectBody project={project} index={index} layout={layout} />
-    </TiltCard>
-  )
-}
-
-function GithubTile() {
-  return (
-    <TiltCard className="h-full">
-      <a
-        href={site.links.github}
-        target="_blank"
-        rel="noreferrer"
-        className="flex h-full flex-col gap-10 p-8 sm:p-10 lg:flex-row lg:items-end lg:justify-between"
-        aria-label={`All repositories on GitHub, @${site.links.githubHandle} (opens in a new tab)`}
-      >
-        <span className="flex flex-col">
-          <span className="meta flex items-center gap-3 text-faint">
-            <GithubIcon className="size-4 text-muted" />
-            Open source · @{site.links.githubHandle}
-          </span>
-          <span className="display mt-10 text-5xl text-ink sm:text-6xl">
-            More work, in the open — <em className="text-muted">on GitHub.</em>
+      ) : (
+        <span aria-hidden="true" className="flex aspect-[16/10] flex-col justify-center border-b border-line bg-raised px-5">
+          <span className="meta text-faint">Request path</span>
+          <span className="mt-3 block">
+            {project.flow?.map((step, i) => (
+              <span key={step.name} className="flex items-center gap-3 py-1 text-[15px]">
+                <span className="meta flex size-6 shrink-0 items-center justify-center rounded-full border border-accent text-[10px] text-accent">
+                  {i + 1}
+                </span>
+                {step.name}
+              </span>
+            ))}
           </span>
         </span>
-        <Magnetic strength={0.5} className="shrink-0 self-end">
-          <span className="flex size-14 items-center justify-center rounded-full border border-white/10 text-ink transition-[background-color,border-color,color] duration-500 group-hover:border-accent/50 group-hover:bg-accent group-hover:text-canvas">
-            <ArrowUpRight className="size-5 transition-transform duration-500 ease-out-soft group-hover:rotate-45" />
+      )}
+      <span className="flex flex-1 flex-col p-5">
+        <span className="meta flex justify-between text-faint">
+          <span className="text-accent">{String(index + 1).padStart(2, '0')}</span>
+          <span>{code ? 'Source code' : 'Live site'}</span>
+        </span>
+        <span className="display mt-5 block text-[2.25rem]">{project.name}</span>
+        <span className="voice mt-2 mb-6 block text-lg leading-snug text-accent">{project.kind}</span>
+        <span className="mt-auto flex items-center justify-between border-t border-line pt-4">
+          <span className="meta">View project</span>
+          <span className="flex size-10 items-center justify-center rounded-full bg-paper text-canvas">
+            <Plus className="size-4" aria-hidden="true" />
           </span>
-        </Magnetic>
-      </a>
-    </TiltCard>
+        </span>
+      </span>
+    </button>
   )
 }
 
 export function Projects() {
-  return (
-    <section id="projects" className="border-t border-line py-32 sm:py-44">
-      <div className="frame">
-        <SectionHeading
-          className="max-w-3xl"
-          index="03"
-          label="Selected work"
-          title="Client platforms and systems"
-          accent="in production."
-          lead="Corporate web, e-commerce, mobile and backend engineering — each one shipped and in use."
-        />
+  const ref = useRef<HTMLElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  const rail = useRail<HTMLOListElement>()
+  const cards = useRef<(HTMLButtonElement | null)[]>([])
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const cardFor = useCallback((index: number) => cards.current[index], [])
+  useSectionMotion(ref)
 
-        <ul className="mt-20 grid grid-cols-1 gap-4 lg:mt-28 lg:grid-cols-12 lg:gap-5">
-          {projects.map((project, index) => {
-            const { layout, cell } = layouts[index % layouts.length]
-            return (
-              <li key={project.name} className={cell}>
-                <Reveal delay={(index % 2) * 120} className="h-full">
-                  <ProjectCard project={project} index={index} layout={layout} />
-                </Reveal>
+  useGSAP(
+    () => {
+      if (!motionEnabled()) return
+      // The contained card opens to full bleed as it arrives.
+      gsap.fromTo(
+        panelRef.current,
+        { clipPath: 'inset(0% 3% 0% 3% round 2rem)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0% round 0rem)',
+          ease: 'none',
+          scrollTrigger: { trigger: panelRef.current, start: 'top bottom', end: 'top 15%', scrub: 1 },
+        },
+      )
+      // Screenshots wipe open from the bottom; the phone rides a slower layer.
+      gsap.utils.toArray<HTMLElement>('[data-visual]').forEach((visual) => {
+        const shot = visual.querySelector('[data-shot]')
+        const phone = visual.querySelector('[data-phone]')
+        gsap
+          .timeline({ scrollTrigger: { trigger: visual, start: 'top 80%', once: true } })
+          .fromTo(shot, { clipPath: 'inset(100% 0% 0% 0% round 0.9rem)' }, { clipPath: 'inset(0% 0% 0% 0% round 0.9rem)', duration: 1.3, ease: ease.inOut })
+          .from(shot?.querySelector('img') ?? [], { scale: 1.18, duration: 1.6, ease: ease.out }, 0)
+          .from(phone, { autoAlpha: 0, y: 60, duration: 1.2, ease: ease.out }, 0.45)
+        gsap.fromTo(
+          phone,
+          { yPercent: 14 },
+          { yPercent: -14, ease: 'none', scrollTrigger: { trigger: visual, start: 'top bottom', end: 'bottom top', scrub: 1 } },
+        )
+      })
+    },
+    { scope: ref },
+  )
+
+  return (
+    <section ref={ref} id="work" className="relative">
+      <div ref={panelRef} className="isolate bg-paper section-y text-canvas">
+        <div className="frame">
+          <SectionIntro label="Selected work" title="Selected work," accent="live and in code." tone="light">
+            Client sites you can visit, and engineering systems whose source you can read.
+          </SectionIntro>
+
+          {/* Below lg: a rail of cards; tapping one opens the full project. */}
+          <div className="section-gap lg:hidden">
+            <ol ref={rail.ref} data-reveal-group className="rail" aria-label="Projects">
+              {projects.map((project, index) => (
+                <li key={project.name} data-reveal-item>
+                  <ProjectCard
+                    project={project}
+                    index={index}
+                    onOpen={() => setOpenIndex(index)}
+                    cardRef={(node) => {
+                      cards.current[index] = node
+                    }}
+                  />
+                </li>
+              ))}
+            </ol>
+            <RailNav rail={rail} noun="project" tone="light" />
+          </div>
+
+          {/* From lg: alternating case studies. */}
+          <ol className="section-gap space-y-28 max-lg:hidden">
+            {projects.map((project, index) => (
+              <li
+                key={project.name}
+                className="grid gap-8 lg:grid-cols-12 lg:grid-rows-[1fr_auto_auto_1fr] lg:items-center lg:gap-x-10 lg:gap-y-0"
+              >
+                {/* Mobile reads title → screenshot → details; on desktop the title sits atop the text column, centred beside the visual. */}
+                <div data-reveal-group className={cn('lg:col-span-4 lg:row-start-2', index % 2 === 1 ? 'lg:col-start-1' : 'lg:col-start-9')}>
+                  <h3 data-reveal-item className="display text-[clamp(2.5rem,4.4vw,4.25rem)] lg:mt-5">
+                    {project.name}
+                  </h3>
+                </div>
+                <div className={cn('lg:col-span-7 lg:row-span-4 lg:row-start-1', index % 2 === 1 ? 'lg:col-start-6' : 'lg:col-start-1')}>
+                  <ProjectVisual project={project} />
+                </div>
+                <div data-reveal-group className={cn('lg:col-span-4 lg:row-start-3', index % 2 === 1 ? 'lg:col-start-1' : 'lg:col-start-9')}>
+                  <p data-reveal-item className="voice text-xl lg:mt-3 text-accent-on-light">
+                    {project.kind}
+                  </p>
+                  <p data-reveal-item className="mt-6 leading-[1.65]">
+                    {project.summary}
+                  </p>
+                  <ul data-reveal-item className="mt-7 border-t border-line-on-light">
+                    {project.highlights.map((item) => (
+                      <li key={item} className="flex gap-4 border-b border-line-on-light py-3 text-[15px]">
+                        <span aria-hidden="true" className="mt-[0.6em] h-px w-3 shrink-0 bg-accent-on-light" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <ul data-reveal-item className="mt-5 flex flex-wrap gap-2" aria-label="Built with">
+                    {project.stack.map((item) => (
+                      <li key={item} className="meta rounded-full border border-canvas/20 px-3 py-1.5 text-faint-on-light">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  {project.href && (
+                    <div data-reveal-item className="mt-9">
+                      <ButtonLink href={project.href} target="_blank" rel="noreferrer" variant="dark">
+                        {project.linkLabel}
+                        <ArrowUpRight className="size-4" aria-hidden="true" />
+                        <span className="sr-only">for {project.name} (opens in a new tab)</span>
+                      </ButtonLink>
+                    </div>
+                  )}
+                </div>
               </li>
-            )
-          })}
-          <li className="lg:col-span-12">
-            <Reveal delay={120} className="h-full">
-              <GithubTile />
-            </Reveal>
-          </li>
-        </ul>
+            ))}
+          </ol>
+
+        </div>
       </div>
+
+      <ProjectSheet
+        projects={projects}
+        index={openIndex}
+        cardFor={cardFor}
+        onIndexChange={(index) => {
+          setOpenIndex(index)
+          rail.go(index, true)
+        }}
+        onClose={() => setOpenIndex(null)}
+      />
     </section>
   )
 }

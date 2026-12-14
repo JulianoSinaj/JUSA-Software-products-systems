@@ -3,20 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0a0c" />
+    <meta name="theme-color" content="#0a0b0a" />
+    <meta name="format-detection" content="telephone=no" />
     <meta name="color-scheme" content="dark" />
+    <script>
+      // Motion is opt-in: content is only pre-hidden for animation when the
+      // visitor allows motion, and is released after 4s if scripts fail.
+      ;(function () {
+        var root = document.documentElement
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        root.classList.add('has-motion')
+        setTimeout(function () {
+          if (!root.dataset.motionReady) root.classList.remove('has-motion')
+        }, 4000)
+      })()
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>JUSA — Software engineering by Juliano Sinaj</title>
+    <link rel="canonical" href="https://jusa-delta.vercel.app/" />
+    <title>Juliano Sinaj — Full-Stack Developer</title>
     <meta
       name="description"
-      content="JUSA is the independent software practice of Juliano Sinaj: backend systems in .NET and FastAPI, React web interfaces, React Native mobile apps, shipped with Docker."
+      content="Juliano Sinaj is a full-stack developer specializing in clean architecture, high-performance backends, and modern interfaces."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="JUSA — Software engineering by Juliano Sinaj" />
+    <meta property="og:url" content="https://jusa-delta.vercel.app/" />
+    <meta property="og:title" content="Juliano Sinaj — Full-Stack Developer" />
     <meta
       property="og:description"
-      content="Backend systems, web platforms and mobile apps, designed and built end to end by Juliano Sinaj."
+      content="Clean architecture, high-performance backends, and modern interfaces built from architecture to production."
     />
+    <meta name="twitter:card" content="summary" />
   </head>
   <body>
     <div id="root"></div>

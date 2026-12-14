@@ -1,130 +1,75 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
-@import '@fontsource/instrument-serif/400.css';
-@import '@fontsource/instrument-serif/400-italic.css';
-@import '@fontsource-variable/geist-mono/wght.css';
+@import '@fontsource-variable/mona-sans/wdth.css';
+@import '@fontsource-variable/newsreader/wght-italic.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
 
 /* ------------------------------------------------------------------
-   JUSA design tokens (Tailwind v4 — the theme lives here, not in a
-   tailwind.config.js). Every token becomes a utility: bg-canvas,
-   text-muted, border-line, text-accent, font-serif, ...
-
-   One accent only. Amber is reserved for active states, indicator
-   dots and hover feedback — never for large fills or headings.
+   Tokens — see DESIGN.md. Tailwind v4: every token is a utility
+   (bg-canvas, text-muted, border-line, font-serif, ease-out-soft ...).
+   The "-on-light" colours belong to the light Projects panel.
 ------------------------------------------------------------------- */
 @theme {
-  --color-canvas: #0a0a0c; /* page background — warm charcoal */
-  --color-surface: #121216; /* cards, form panel */
-  --color-raised: #19191e; /* inputs and hover fills on surface */
-  --color-ink: #ededef; /* primary text */
-  --color-muted: #9898a0; /* secondary text, metadata */
-  --color-faint: #808088; /* tertiary labels (4.5:1 on surface) */
-  --color-line: rgb(255 255 255 / 0.08); /* hairline borders */
-  --color-line-strong: rgb(255 255 255 / 0.14);
+  --color-canvas: oklch(14.8% 0.003 145);
+  --color-raised: oklch(19.7% 0.007 135);
+  --color-ink: oklch(93.3% 0.007 107);
+  --color-paper: oklch(91% 0.036 72);
+  --color-muted: oklch(70.8% 0.006 107);
+  --color-faint: oklch(61.5% 0.009 107);
+  --color-faint-on-light: oklch(46% 0.02 65);
+  --color-line: oklch(93% 0.007 107 / 0.12);
+  --color-line-on-light: oklch(30% 0.03 60 / 0.18);
+  --color-accent: oklch(68.3% 0.21 38);
+  --color-accent-on-light: oklch(51% 0.17 37);
 
-  --color-accent: #f59e0b; /* amber — the single human accent */
-  --color-danger: #f87171; /* form validation only */
+  --font-sans: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Newsreader Variable', ui-serif, Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
 
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', monospace;
-
-  /* Soft inset light on the top edge plus a long, quiet drop. */
-  --shadow-card: inset 0 1px 0 0 rgb(255 255 255 / 0.04), inset 0 0 0 1px rgb(255 255 255 / 0.015),
-    0 30px 60px -30px rgb(0 0 0 / 0.7);
-
-  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
-
-  --animate-breathe: breathe 3.2s ease-in-out infinite;
-  --animate-signal: signal 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-  --animate-drift-a: drift-a 26s ease-in-out infinite alternate;
-  --animate-drift-b: drift-b 34s ease-in-out infinite alternate;
-  --animate-scroll-cue: scroll-cue 2.2s cubic-bezier(0.76, 0, 0.24, 1) infinite;
-
-  @keyframes signal {
-    75%,
-    100% {
-      transform: scale(2.8);
-      opacity: 0;
-    }
-  }
-  @keyframes drift-a {
-    from {
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-    to {
-      transform: translate3d(14vw, 10vh, 0) scale(1.15);
-    }
-  }
-  @keyframes drift-b {
-    from {
-      transform: translate3d(0, 0, 0) scale(1.1);
-    }
-    to {
-      transform: translate3d(-12vw, -14vh, 0) scale(0.95);
-    }
-  }
-  @keyframes scroll-cue {
-    0% {
-      transform: scaleY(0);
-      transform-origin: top;
-    }
-    45% {
-      transform: scaleY(1);
-      transform-origin: top;
-    }
-    55% {
-      transform: scaleY(1);
-      transform-origin: bottom;
-    }
-    100% {
-      transform: scaleY(0);
-      transform-origin: bottom;
-    }
-  }
-
-  @keyframes breathe {
-    0%,
-    100% {
-      opacity: 1;
-      box-shadow: 0 0 0 0 rgb(245 158 11 / 0.45);
-    }
-    50% {
-      opacity: 0.75;
-      box-shadow: 0 0 0 4px rgb(245 158 11 / 0);
-    }
-  }
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    background-color: var(--color-canvas);
     color-scheme: dark;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
   }
-  html.lenis {
-    scroll-behavior: auto;
+  html:not(.has-motion) {
+    scroll-behavior: smooth;
   }
 
   body {
-    background-color: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
   }
 
   ::selection {
-    background-color: rgb(245 158 11 / 0.28);
-    color: #fff;
+    background-color: var(--color-accent);
+    color: var(--color-canvas);
   }
 
   :focus-visible {
-    outline: 1px solid var(--color-accent);
+    outline: 2px solid var(--color-accent);
     outline-offset: 4px;
-    border-radius: 4px;
+  }
+
+  button,
+  [role='button'],
+  label[for],
+  select {
+    cursor: pointer;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
   }
 
   h1,
@@ -138,194 +83,271 @@
   }
 }
 
-/* --- Shared utilities --------------------------------------------- */
+/* --- Utilities ----------------------------------------------------- */
 
-/* Page frame: one measure for every section. */
 @utility frame {
   margin-inline: auto;
   width: 100%;
-  max-width: 76rem;
-  padding-inline: 1.5rem;
+  max-width: 90rem;
+  padding-inline: 1.25rem;
   @media (width >= 40rem) {
-    padding-inline: 2.5rem;
+    padding-inline: 2rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 3rem;
   }
 }
 
-/* Editorial display heading. */
-@utility display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 1;
+/* Vertical rhythm. One scale for every section so the gaps stay even:
+   `section-y` pads a section top and bottom, `section-gap` separates a
+   section's intro from its content. */
+@utility section-y {
+  padding-block: clamp(4.5rem, 3rem + 4.5vw, 7.5rem);
 }
 
-/* Small mono metadata label. */
+@utility section-gap {
+  margin-top: clamp(3rem, 2.25rem + 2.25vw, 4.5rem);
+}
+
+/* Swipe rail. Below `lg` a list becomes a row of cards you swipe through,
+   one per snap, so long sections stop costing a long scroll. It runs
+   edge to edge (out through the frame gutter) and lets the next card
+   peek. From `lg` up it does nothing and the section's own layout wins. */
+@utility rail {
+  @media (width < 64rem) {
+    position: relative;
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    scroll-padding-inline: 1.25rem;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      cursor: grab;
+    }
+    & > * {
+      flex: none;
+      width: min(84%, 26rem);
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+  }
+  @media (40rem <= width < 64rem) {
+    gap: 1rem;
+    margin-inline: -2rem;
+    padding-inline: 2rem;
+    scroll-padding-inline: 2rem;
+  }
+}
+
+/* Chip rail. Below `lg` a wrapping row of pills becomes one line you
+   scroll sideways, edge to edge through the frame gutter. From `lg` up
+   it does nothing and the list's own wrapping layout wins. */
+@utility chip-rail {
+  @media (width < 64rem) {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    scroll-padding-inline: 1.25rem;
+    scroll-snap-type: x proximity;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    & > * {
+      flex: none;
+      white-space: nowrap;
+      scroll-snap-align: start;
+    }
+  }
+  @media (40rem <= width < 64rem) {
+    margin-inline: -2rem;
+    padding-inline: 2rem;
+    scroll-padding-inline: 2rem;
+  }
+}
+
+/* Mono annotation label. */
 @utility meta {
   font-family: var(--font-mono);
   font-size: 11px;
-  line-height: 1.4;
-  letter-spacing: 0.08em;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-/* Underline that draws in from the left on hover / focus / active. */
-@utility link-line {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 1px;
-  padding-bottom: 2px;
-  transition:
-    background-size 500ms var(--ease-out-soft),
-    color 200ms ease;
-  &:hover,
-  &:focus-visible,
-  &[aria-current] {
-    background-size: 100% 1px;
-  }
+/* Grotesk display headline; pair with `voice` for the second half. */
+@utility display {
+  font-weight: 540;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
 }
 
-/* Same underline, but visible at rest and retracting on hover. */
-@utility link-line-rest {
-  background-image: linear-gradient(var(--color-line-strong), var(--color-line-strong)),
-    linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position:
-    0 100%,
-    0 100%;
-  background-size:
-    100% 1px,
-    0% 1px;
-  padding-bottom: 3px;
-  transition:
-    background-size 500ms var(--ease-out-soft),
-    color 200ms ease;
-  &:hover,
-  &:focus-visible {
-    background-size:
-      100% 1px,
-      100% 1px;
-  }
+@utility voice {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 380;
+  letter-spacing: -0.035em;
 }
 
-/* Glowing border sweep: a short amber arc that travels around the
-   element's edge while hovered. --sweep-inset pushes the ring outside
-   solid buttons so it reads as a halo rather than a border. */
-@property --sweep {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
+/* --- Motion foundation ---------------------------------------------
+   `has-motion` is set by the inline script in index.html only when the
+   visitor allows motion. Without it nothing below hides anything. */
+html.has-motion :is([data-split], [data-reveal], [data-reveal-item], [data-scramble], [data-hero-in]) {
+  visibility: hidden;
 }
-@keyframes sweep-spin {
-  to {
-    --sweep: 360deg;
-  }
+
+.terrain-grid {
+  background-image:
+    linear-gradient(oklch(93% 0.007 107 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(93% 0.007 107 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
-@utility sweep-border {
-  position: relative;
-  isolation: isolate;
-  &::before {
-    content: '';
-    position: absolute;
-    inset: var(--sweep-inset, -1px);
-    border-radius: inherit;
-    padding: 1px;
-    pointer-events: none;
-    background: conic-gradient(
-      from var(--sweep),
-      transparent 0 62%,
-      rgb(245 158 11 / 0.15) 72%,
-      rgb(245 158 11 / 0.95) 84%,
-      rgb(255 236 200 / 0.9) 87%,
-      transparent 94%
-    );
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
+
+/* A project screenshot, lifted off whatever it sits on. */
+.shot {
+  overflow: hidden;
+  border-radius: 0.9rem;
+  border: 1px solid oklch(50% 0.005 107 / 0.35);
+  box-shadow:
+    0 1px 0 0 oklch(100% 0 0 / 0.06) inset,
+    0 30px 70px -30px oklch(0% 0 0 / 0.6),
+    0 8px 20px -12px oklch(0% 0 0 / 0.35);
+}
+
+/* FAQ answers ease in when their <details> opens. */
+details[open] > .faq-answer {
+  animation: faq-in 600ms var(--ease-out-soft) both;
+}
+@keyframes faq-in {
+  from {
     opacity: 0;
-    transition: opacity 400ms ease;
-    animation: sweep-spin 2.6s linear infinite paused;
+    translate: 0 -0.5rem;
   }
-  &:hover::before,
-  &:focus-visible::before {
+  to {
     opacity: 1;
-    animation-play-state: running;
+    translate: 0 0;
   }
 }
 
-/* Tech badge: hover lift with a soft warm glow. */
-@utility tag {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 9999px;
-  border: 1px solid var(--color-line);
-  background-color: rgb(255 255 255 / 0.02);
-  padding: 0.3rem 0.7rem;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  color: var(--color-muted);
-  transition:
-    transform 400ms var(--ease-out-soft),
-    border-color 300ms ease,
-    color 300ms ease,
-    box-shadow 400ms ease,
-    background-color 300ms ease;
-  &:hover {
-    transform: translateY(-2px);
-    border-color: rgb(245 158 11 / 0.4);
-    background-color: rgb(245 158 11 / 0.05);
-    color: var(--color-ink);
-    box-shadow: 0 8px 22px -10px rgb(245 158 11 / 0.55);
-  }
-}
-
-/* TiltCard inner light: follows --mx / --my, set on pointer move. */
-.tilt-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 500ms ease;
-  background:
-    radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(245 158 11 / 0.08), transparent 60%),
-    radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.025), transparent 60%);
-}
-.tilt-card:hover::before {
-  opacity: 1;
-}
-.tilt-card > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Background light fields: promote to their own layer once. */
-.ambient-field {
-  will-change: transform;
-  border-radius: 9999px;
-}
-
-/* Very fine film grain over the whole page: keeps the dark from
-   reading as flat digital black. Static, so it costs nothing on scroll. */
+/* Static film grain: keeps the dark from reading as flat digital black. */
 .grain {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 80;
   pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Button label roll: the label leaves upward, its copy arrives from below. */
+.roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+}
+.roll > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: translate 500ms var(--ease-out-soft);
+}
+.roll > span + span {
+  position: absolute;
+  inset: 0;
+  translate: 0 110%;
+}
+:is(a, button):is(:hover, :focus-visible) > .roll > span:first-child {
+  translate: 0 -110%;
+}
+:is(a, button):is(:hover, :focus-visible) > .roll > span + span {
+  translate: 0 0;
+}
+
+/* Field underline that draws in on focus. */
+.field-line {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-accent);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 500ms var(--ease-out-soft);
+}
+.field:focus-within .field-line {
+  scale: 1 1;
+}
+
+/* Mobile menu (Radix Dialog): wipes down on open, lifts away on close. */
+.menu-panel[data-state='open'] {
+  animation: menu-in 700ms var(--ease-out-soft) both;
+}
+.menu-panel[data-state='closed'] {
+  animation: menu-out 420ms var(--ease-in-out-soft) both;
+}
+.menu-panel[data-state='open'] .menu-item {
+  animation: menu-item-in 900ms var(--ease-out-soft) both;
+  animation-delay: calc(180ms + var(--i, 0) * 60ms);
+}
+@keyframes menu-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes menu-out {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes menu-item-in {
+  from {
+    translate: 0 110%;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+/* Scroll cue: a line that fills and drains. */
+@keyframes cue {
+  0% {
+    scale: 1 0;
+    transform-origin: top;
+  }
+  45% {
+    scale: 1 1;
+    transform-origin: top;
+  }
+  55% {
+    scale: 1 1;
+    transform-origin: bottom;
+  }
+  100% {
+    scale: 1 0;
+    transform-origin: bottom;
+  }
+}
+.cue {
+  animation: cue 2.4s var(--ease-in-out-soft) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
