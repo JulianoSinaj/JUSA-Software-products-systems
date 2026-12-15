@@ -22,7 +22,7 @@ export function Stack() {
               <dt className="display text-[clamp(2rem,3.2vw,3rem)] lg:col-span-4">
                 {group.name}
               </dt>
-              <dd className="lg:col-span-8">
+              <dd className="max-lg:min-w-0 lg:col-span-8">
                 <ul className="chip-rail flex gap-2.5 lg:flex-wrap">
                   {group.items.map((item) => (
                     <li
