@@ -28,7 +28,6 @@ export const it: Copy = {
     project: { item: 'progetto', previous: 'Progetto precedente', next: 'Progetto successivo' },
     service: { item: 'servizio', previous: 'Servizio precedente', next: 'Servizio successivo' },
     step: { item: 'fase', previous: 'Fase precedente', next: 'Fase successiva' },
-    milestone: { item: 'tappa', previous: 'Tappa precedente', next: 'Tappa successiva' },
   },
   railOf: 'di',
   hero: {
@@ -37,11 +36,9 @@ export const it: Copy = {
     accent: 'dell’ingegneria',
     intro: 'Non scrivo solo codice. Unisco i puntini, dall’idea allo schermo che hai in mano.',
     seeWork: 'Guarda i progetti',
-    approach: 'Pianificazione · Design · Sviluppo',
-    scope: 'Architettura · Interfaccia · Deployment',
   },
   work: {
-    label: 'Progetti scelti',
+    label: 'Progetti',
     title: 'Progetti scelti,',
     accent: 'online e nel codice.',
     lead: 'Siti di clienti che puoi visitare e sistemi software di cui puoi leggere il codice.',
@@ -67,34 +64,35 @@ export const it: Copy = {
     'li-ro': {
       kind: 'Sito web di un ristorante a Panaja, Valona',
       summary:
-        'Il sito di una taverna di carne e pesce tra gli uliveti: gli ospiti leggono il menu, trovano il locale e prenotano un tavolo per telefono o con un messaggio.',
+        'Gli ospiti leggono il menu, trovano la taverna e prenotano un tavolo per telefono o con un messaggio.',
       highlights: ['Albanese e inglese', 'Menu con prezzi', 'Prenotazioni per telefono, WhatsApp o Viber'],
       linkLabel: 'Visita il sito',
     },
     krox: {
       kind: 'Sito aziendale per un’impresa edile di Valona',
       summary:
-        'Un sito che presenta KROX SHPK dalla progettazione al collaudo finale, con i servizi, i progetti edilizi e un modo per mettersi in contatto.',
+        'Presenta i servizi e i progetti edilizi dell’azienda, dalla progettazione al collaudo finale.',
       highlights: ['Albanese, inglese e italiano', 'Portfolio dei progetti per categoria', 'Pagina “Lavora con noi”'],
       linkLabel: 'Visita il sito',
     },
     ionis: {
       kind: 'Torre con residenze e hotel a Valona. Prima demo, non completata',
       summary:
-        'Questa è la prima demo e il sito non è ancora finito. I visitatori esplorano una torre di 28 piani sul lungomare, scelgono un piano e ne vedono l’altezza, la vista e le residenze libere.',
+        'I visitatori esplorano una torre di 28 piani sul lungomare, scelgono un piano e ne vedono la vista e le residenze libere.',
       highlights: ['Torre interattiva piano per piano', 'Disponibilità per ogni piano', 'Viste della costa di giorno e di notte'],
       linkLabel: 'Visita la prima demo',
     },
     'maria-maria': {
       kind: 'E-commerce di vini boutique',
-      summary: 'Un negozio online di vini boutique italiani venduti in Germania, dove ogni etichetta ha la sua storia.',
+      summary:
+        'Vini boutique italiani venduti in Germania, dove ogni etichetta ha la sua storia.',
       highlights: ['Landing page che raccontano una storia', 'Pagamenti con Stripe', 'Mappe delle regioni vinicole'],
       linkLabel: 'Visita il sito',
     },
     'school-library': {
       kind: 'Web API per la gestione di una biblioteca',
       summary:
-        'Una biblioteca digitale in cui gli insegnanti caricano materiali e gli studenti li scaricano, con supervisione degli amministratori e registro delle attività.',
+        'Gli insegnanti caricano materiali e gli studenti li scaricano, con supervisione degli amministratori e registro delle attività.',
       highlights: ['Clean Architecture e CQRS', 'JWT in cookie HTTP-only', 'Containerizzata con Docker'],
       linkLabel: 'Leggi il codice',
       flow: [
@@ -107,7 +105,7 @@ export const it: Copy = {
     'iot-dashboard': {
       kind: 'Monitoraggio ambientale, Università di Camerino',
       summary:
-        'Misure di temperatura, umidità, CO₂ e luce dalle aule universitarie, salvate nello storico e trasmesse in tempo reale al browser.',
+        'Temperatura, umidità, CO₂ e luce dalle aule universitarie, salvate e trasmesse in tempo reale al browser.',
       highlights: ['Acquisizione dati via MQTT', 'Aggiornamenti in tempo reale via WebSocket', 'Navigazione per edificio, piano e aula'],
       linkLabel: 'Leggi il codice',
       flow: [
@@ -122,48 +120,24 @@ export const it: Copy = {
     label: 'Servizi',
     title: 'Cosa posso costruire',
     accent: 'per te.',
-    lead: 'Un solo sviluppatore per l’intero prodotto, così database, API e interfaccia sono progettati per funzionare insieme.',
+    lead: 'Un solo sviluppatore per l’intero prodotto, così ogni parte si incastra con le altre.',
   },
   solutions: {
     web: {
       title: 'Architettura web e API',
-      summary:
-        'Sistemi backend progettati attorno a contratti chiari: API tipizzate, servizi a livelli e interfacce web che reggono traffico reale e cambiamenti reali.',
-      capabilities: [
-        'Servizi RESTful con contratti versionati e documentati',
-        'Confini sicuri tra i servizi e autenticazione',
-        'Front end web responsive collegati alla stessa API',
-      ],
+      summary: 'API tipizzate, servizi a livelli chiari e interfacce web che reggono il traffico reale.',
     },
     cloud: {
       title: 'Cloud e rilascio',
-      summary:
-        'Dal repository al servizio attivo senza passaggi manuali. Container, database gestiti e pipeline che compilano, testano e rilasciano a ogni push.',
-      capabilities: [
-        'Immagini Docker per ambienti riproducibili',
-        'CI/CD automatizzata dal commit al rilascio',
-        'Vercel e Render con PostgreSQL gestito',
-      ],
+      summary: 'Container, database gestiti e pipeline che compilano, testano e rilasciano a ogni push.',
     },
     mobile: {
       title: 'Applicazioni mobile',
-      summary:
-        'Un’unica base di codice React Native per iOS e Android, supportata dalle stesse API della piattaforma web e ottimizzata per l’uso quotidiano.',
-      capabilities: [
-        'Posizione in tempo reale ed elaborazione in background',
-        'Esperienze separate per utenti e amministratori',
-        'Promemoria e notifiche basati su dati in tempo reale',
-      ],
+      summary: 'Un’unica base di codice React Native per iOS e Android, con posizione in tempo reale e notifiche.',
     },
     iot: {
       title: 'Hardware e IoT',
-      summary:
-        'Software che raggiunge il mondo fisico: prototipi con microcontrollori, comunicazione tra dispositivi e le dashboard che li monitorano.',
-      capabilities: [
-        'Prototipi con microcontrollori su Arduino Uno R4',
-        'Comunicazione BLE mesh tra dispositivi',
-        'Dati dei dispositivi nelle interfacce web e mobile',
-      ],
+      summary: 'Prototipi con microcontrollori, comunicazione tra dispositivi e le dashboard che li monitorano.',
     },
   },
   process: {
@@ -190,49 +164,33 @@ export const it: Copy = {
       },
     ],
   },
-  disciplines: ['Architettura', 'Interfaccia', 'Dati', 'Rilascio'],
-  stack: {
-    label: 'Stack',
-    title: 'Gli strumenti',
-    accent: 'che uso.',
-    groups: { languages: 'Linguaggi', frameworks: 'Framework', infrastructure: 'Infrastruttura' },
-  },
   about: {
     label: 'Chi sono',
     title: 'Lo sviluppatore',
     accent: 'dietro JUSA.',
-    lead: 'Sono uno sviluppatore full-stack con una laurea in Informatica, e JUSA è il nome con cui lavoro. Progetto e realizzo siti web, app mobile e i sistemi che li fanno funzionare, per aziende e clienti indipendenti. Seguo ogni progetto in prima persona, dal primo contatto alla messa online, e spiego le scelte lungo il percorso con parole semplici.',
+    lead: 'Sono Juliano Sinaj, sviluppatore full-stack. Progetto e realizzo siti web, app mobile e i sistemi che li fanno funzionare, e seguo ogni progetto in prima persona, dal primo contatto alla messa online.',
     career: 'Percorso professionale',
     milestones: [
       {
         when: 'Oggi',
-        title: 'Fondatore, ingegnere full-stack',
-        org: 'JUSA',
-        body: 'Architettura, sviluppo, rilascio e design di ogni interfaccia che va online.',
-        points: [
-          'Sistemi backend in .NET e FastAPI',
-          'Client web e mobile su un’API condivisa',
-          'Rilascio con Docker e CI/CD',
-        ],
+        title: 'Software engineer',
+        org: 'Visions Intelligence',
+        href: 'https://visionsintelligence.com',
+        body: 'Agenzia di branding, web design e sviluppo a Bruxelles.',
         current: true,
       },
       {
-        when: 'Lavori per clienti',
-        title: 'Progetti full-stack per clienti',
-        org: 'KROX SHPK · Maria Maria · clienti indipendenti',
-        body: 'Realizzazione completa per le aziende clienti, dai primi requisiti al prodotto online: siti aziendali, e-commerce e applicazioni mobile.',
-        points: [
-          'Sito aziendale con flussi di contatto automatizzati',
-          'E-commerce con pagamenti Stripe',
-          'App per la manutenzione di flotte con tracciamento in tempo reale',
-        ],
+        when: 'Oggi',
+        title: 'Fondatore, ingegnere full-stack',
+        org: 'JUSA',
+        body: 'Architettura, sviluppo, rilascio e design delle interfacce per i progetti dei clienti.',
+        current: true,
       },
       {
         when: 'Luglio 2026',
         title: 'Laurea in Informatica',
         org: 'Università di Camerino (UNICAM)',
-        body: 'Una solida formazione in ingegneria del software e algoritmi, conclusa con una tesi su una piattaforma di gestione di dispositivi IoT.',
-        points: ['Architettura del software', 'Algoritmi e strutture dati', 'Tesi: gestione di dispositivi via MQTT'],
+        body: 'Tesi su una piattaforma per la gestione di dispositivi IoT via MQTT.',
       },
     ],
   },
@@ -242,38 +200,24 @@ export const it: Copy = {
     accent: 'scrivermi.',
     items: [
       {
-        q: 'Che tipo di progetti accetti?',
-        a: 'Accetto progetti in ogni fase: dalla definizione di un MVP e dallo sviluppo di prodotti web o mobile su misura, fino a piattaforme complete, API backend e integrazioni. Posso anche aiutarti a ottimizzare o scalare un sistema esistente, rafforzarne la sicurezza e l’infrastruttura, oppure offrire supporto tecnico continuativo. Definiamo insieme il lavoro in base ai tuoi obiettivi, alle tempistiche e allo stack esistente.',
-      },
-      {
         q: 'Con quali tecnologie lavori?',
-        a: 'Il mio stack principale comprende .NET, FastAPI, Spring Boot, React, React Native, PostgreSQL, MongoDB e Docker. Posso adattarmi anche ad altri linguaggi e tecnologie in base ai requisiti del tuo progetto.',
+        a: 'Soprattutto .NET, FastAPI, Spring Boot, React, React Native, PostgreSQL, MongoDB e Docker. Posso adattarmi ad altre tecnologie quando il tuo progetto lo richiede.',
       },
       {
         q: 'Dove ti trovi?',
-        a: 'Lavoro completamente da remoto e organizzo volentieri incontri di persona quando servono, per chiarire i requisiti, rivedere le tappe o concordare i prossimi passi del progetto.',
+        a: 'Lavoro completamente da remoto e ci incontriamo volentieri di persona quando serve al progetto.',
       },
       {
         q: 'Posso vedere lavori non pubblici?',
         a: 'Sì. I repository privati e quelli dei clienti non sono collegati qui, ma posso mostrarteli durante una chiamata.',
       },
-      {
-        q: 'Cosa devo inviare per iniziare?',
-        a: 'Una breve descrizione di ciò che ti serve e le tue tempistiche. Per una prima conversazione non serve una specifica completa.',
-      },
     ],
   },
   contact: {
-    label: 'Inizia un progetto',
+    label: 'Contatti',
     title: 'Inizia il tuo progetto',
     accent: 'questa settimana.',
-    lead: 'Raccontami obiettivi e tempistiche del tuo progetto. Esaminerò i requisiti e organizzerò una chiamata per parlare di architettura, stack e consegna.',
-    steps: [
-      'Esamino i tuoi requisiti entro un giorno lavorativo.',
-      'Parliamo di architettura, obiettivi e priorità di consegna.',
-      'Ricevi un percorso tecnico chiaro, dallo sviluppo alla produzione.',
-    ],
-    preferRepository: 'Preferisci un repository?',
+    lead: 'Raccontami di cosa hai bisogno e le tue tempistiche. Ti rispondo entro un giorno lavorativo.',
   },
   form: {
     required: 'Obbligatorio',

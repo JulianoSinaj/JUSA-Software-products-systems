@@ -26,6 +26,13 @@
   --font-serif: 'Newsreader Variable', ui-serif, Georgia, serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
 
+  /* Headline scale: hero > contact > section title > project name > row. */
+  --text-hero: clamp(3rem, 8.4vw, 7.75rem);
+  --text-contact: clamp(2.5rem, 5.8vw, 5.5rem);
+  --text-title: clamp(2.25rem, 4.4vw, 4.25rem);
+  --text-name: clamp(2rem, 3.2vw, 3rem);
+  --text-row: clamp(1.5rem, 2vw, 2rem);
+
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-soft: cubic-bezier(0.76, 0, 0.24, 1);
 }
@@ -102,11 +109,11 @@
    `section-y` pads a section top and bottom, `section-gap` separates a
    section's intro from its content. */
 @utility section-y {
-  padding-block: clamp(4.5rem, 3rem + 4.5vw, 7.5rem);
+  padding-block: clamp(4rem, 2.75rem + 3.5vw, 6.5rem);
 }
 
 @utility section-gap {
-  margin-top: clamp(3rem, 2.25rem + 2.25vw, 4.5rem);
+  margin-top: clamp(2.5rem, 2rem + 1.75vw, 3.75rem);
 }
 
 /* Swipe rail. Below `lg` a list becomes a row of cards you swipe through,

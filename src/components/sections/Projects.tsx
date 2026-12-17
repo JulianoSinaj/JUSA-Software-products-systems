@@ -53,7 +53,7 @@ function ProjectCard({ project, onOpen, cardRef }: { project: Project; onOpen: (
       )}
       <span className="flex flex-1 flex-col p-5">
         <span className="meta text-faint">{code ? t.work.sourceCode : project.demo ? t.work.firstDemo : t.work.liveSite}</span>
-        <span className="display mt-5 block text-[2.25rem]">{project.name}</span>
+        <span className="display mt-4 block text-[1.75rem]">{project.name}</span>
         <span className="voice mt-2 mb-6 block text-lg leading-snug text-accent">{project.kind}</span>
         <span className="mt-auto flex items-center justify-between border-t border-line pt-4">
           <span className="meta">{t.work.viewProject}</span>
@@ -136,7 +136,7 @@ export function Projects() {
           </div>
 
           {/* From lg: alternating case studies. */}
-          <ol className="section-gap space-y-28 max-lg:hidden">
+          <ol className="section-gap space-y-24 max-lg:hidden">
             {projects.map((project, index) => (
               <li
                 key={project.id}
@@ -144,7 +144,7 @@ export function Projects() {
               >
                 {/* Mobile reads title → screenshot → details; on desktop the title sits atop the text column, centred beside the visual. */}
                 <div data-reveal-group className={cn('lg:col-span-4 lg:row-start-2', index % 2 === 1 ? 'lg:col-start-1' : 'lg:col-start-9')}>
-                  <h3 data-reveal-item className="display text-[clamp(2.5rem,4.4vw,4.25rem)] lg:mt-5">
+                  <h3 data-reveal-item className="display text-name">
                     {project.name}
                   </h3>
                 </div>
@@ -155,18 +155,10 @@ export function Projects() {
                   <p data-reveal-item className="voice text-xl lg:mt-3 text-accent-on-light">
                     {project.kind}
                   </p>
-                  <p data-reveal-item className="mt-6 leading-[1.65]">
+                  <p data-reveal-item className="mt-5 leading-[1.65]">
                     {project.summary}
                   </p>
-                  <ul data-reveal-item className="mt-7 border-t border-line-on-light">
-                    {project.highlights.map((item) => (
-                      <li key={item} className="flex gap-4 border-b border-line-on-light py-3 text-[15px]">
-                        <span aria-hidden="true" className="mt-[0.6em] h-px w-3 shrink-0 bg-accent-on-light" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                  <ul data-reveal-item className="mt-5 flex flex-wrap gap-2" aria-label={t.work.builtWith}>
+                  <ul data-reveal-item className="mt-6 flex flex-wrap gap-2" aria-label={t.work.builtWith}>
                     {project.stack.map((item) => (
                       <li key={item} className="meta rounded-full border border-canvas/20 px-3 py-1.5 text-faint-on-light">
                         {item}
@@ -174,7 +166,7 @@ export function Projects() {
                     ))}
                   </ul>
                   {project.href && (
-                    <div data-reveal-item className="mt-9">
+                    <div data-reveal-item className="mt-8">
                       <ButtonLink href={project.href} target="_blank" rel="noreferrer" variant="dark">
                         {project.linkLabel}
                         <ArrowUpRight className="size-4" aria-hidden="true" />

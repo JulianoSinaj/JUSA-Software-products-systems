@@ -28,7 +28,6 @@ export const sq: Copy = {
     project: { item: 'projekti', previous: 'Projekti i mëparshëm', next: 'Projekti tjetër' },
     service: { item: 'shërbimi', previous: 'Shërbimi i mëparshëm', next: 'Shërbimi tjetër' },
     step: { item: 'hapi', previous: 'Hapi i mëparshëm', next: 'Hapi tjetër' },
-    milestone: { item: 'etapa', previous: 'Etapa e mëparshme', next: 'Etapa tjetër' },
   },
   railOf: 'nga',
   hero: {
@@ -37,11 +36,9 @@ export const sq: Copy = {
     accent: 'inxhinierisë',
     intro: 'Nuk shkruaj thjesht kod. I lidh pikat, nga ideja deri tek ekrani në dorën tuaj.',
     seeWork: 'Shiko punët',
-    approach: 'Planifikim · Dizajn · Ndërtim',
-    scope: 'Arkitekturë · Ndërfaqe · Publikim',
   },
   work: {
-    label: 'Punë të zgjedhura',
+    label: 'Punët',
     title: 'Punë të zgjedhura,',
     accent: 'online dhe në kod.',
     lead: 'Faqe klientësh që mund t’i vizitoni dhe sisteme inxhinierike, kodin e të cilave mund ta lexoni.',
@@ -67,34 +64,35 @@ export const sq: Copy = {
     'li-ro': {
       kind: 'Faqe interneti për një restorant në Panaja, Vlorë',
       summary:
-        'Faqja e një taverne me mish dhe fruta deti mes ullishteve: klientët lexojnë menunë, gjejnë vendndodhjen dhe rezervojnë një tavolinë me telefon ose mesazh.',
+        'Klientët lexojnë menunë, gjejnë tavernën dhe rezervojnë një tavolinë me telefon ose mesazh.',
       highlights: ['Shqip dhe anglisht', 'Menu me çmime', 'Rezervime me telefon, WhatsApp ose Viber'],
       linkLabel: 'Vizito faqen',
     },
     krox: {
       kind: 'Faqe korporative për një kompani ndërtimi në Vlorë',
       summary:
-        'Një faqe që prezanton KROX SHPK nga projektimi deri te kolaudimi, me shërbimet, projektet e ndërtimit dhe mënyrën për ta kontaktuar.',
+        'Prezanton shërbimet dhe projektet e ndërtimit të kompanisë, nga projektimi deri te kolaudimi.',
       highlights: ['Shqip, anglisht dhe italisht', 'Portofol projektesh sipas kategorisë', 'Faqe karriere'],
       linkLabel: 'Vizito faqen',
     },
     ionis: {
       kind: 'Kullë me rezidenca dhe hotel në Vlorë. Demo e parë, e papërfunduar',
       summary:
-        'Kjo është demoja e parë dhe faqja nuk ka përfunduar ende. Vizitorët eksplorojnë një kullë 28-katëshe buzë detit, zgjedhin një kat dhe shohin lartësinë, pamjen dhe rezidencat e lira.',
+        'Vizitorët eksplorojnë një kullë 28-katëshe buzë detit, zgjedhin një kat dhe shohin pamjen dhe rezidencat e lira.',
       highlights: ['Kullë interaktive kat pas kati', 'Disponueshmëria për çdo kat', 'Pamje të bregdetit ditën dhe natën'],
       linkLabel: 'Vizito demon e parë',
     },
     'maria-maria': {
       kind: 'E-commerce për verëra butik',
-      summary: 'Një dyqan online për verëra butik italiane që shiten në Gjermani, ku çdo etiketë ka historinë e vet.',
+      summary:
+        'Verëra butik italiane që shiten në Gjermani, ku çdo etiketë ka historinë e vet.',
       highlights: ['Faqe që tregojnë historinë e verës', 'Pagesa me Stripe', 'Harta të zonave të verës'],
       linkLabel: 'Vizito faqen',
     },
     'school-library': {
       kind: 'Web API për menaxhimin e bibliotekës',
       summary:
-        'Një bibliotekë digjitale ku mësuesit ngarkojnë materiale dhe nxënësit i shkarkojnë, me mbikëqyrje nga administratori dhe regjistrim të veprimeve.',
+        'Mësuesit ngarkojnë materiale dhe nxënësit i shkarkojnë, me mbikëqyrje nga administratori dhe regjistrim të veprimeve.',
       highlights: ['Clean Architecture dhe CQRS', 'JWT në cookie HTTP-only', 'Kontejnerizuar me Docker'],
       linkLabel: 'Lexo kodin',
       flow: [
@@ -107,7 +105,7 @@ export const sq: Copy = {
     'iot-dashboard': {
       kind: 'Monitorim mjedisor, Universiteti i Camerinos',
       summary:
-        'Matje të temperaturës, lagështisë, CO₂ dhe dritës nga sallat e universitetit, të ruajtura si histori dhe të transmetuara drejtpërdrejt në shfletues.',
+        'Temperatura, lagështia, CO₂ dhe drita nga sallat e universitetit, të ruajtura dhe të transmetuara drejtpërdrejt në shfletues.',
       highlights: ['Marrje të dhënash me MQTT', 'Përditësime në kohë reale me WebSocket', 'Navigim sipas ndërtesës, katit dhe sallës'],
       linkLabel: 'Lexo kodin',
       flow: [
@@ -122,48 +120,24 @@ export const sq: Copy = {
     label: 'Shërbimet',
     title: 'Çfarë mund të ndërtoj',
     accent: 'për ju.',
-    lead: 'Një zhvillues i vetëm për të gjithë produktin, që databaza, API-ja dhe ekrani të projektohen për t’u përshtatur me njëri-tjetrin.',
+    lead: 'Një zhvillues i vetëm për të gjithë produktin, që çdo pjesë të përshtatet me të tjerat.',
   },
   solutions: {
     web: {
       title: 'Arkitekturë web dhe API',
-      summary:
-        'Sisteme backend të projektuara mbi kontrata të qarta: API të tipizuara, shërbime me shtresa dhe ndërfaqe web që përballojnë trafikun real dhe ndryshimet reale.',
-      capabilities: [
-        'Shërbime RESTful me kontrata të versionuara e të dokumentuara',
-        'Kufij të sigurt mes shërbimeve dhe autentikim',
-        'Ndërfaqe web responsive të lidhura me të njëjtën API',
-      ],
+      summary: 'API të tipizuara, shërbime me shtresa të qarta dhe ndërfaqe web që përballojnë trafikun real.',
     },
     cloud: {
       title: 'Cloud dhe publikim',
-      summary:
-        'Nga repository-ja te shërbimi në punë, pa hapa manualë. Kontejnerë, databaza të menaxhuara dhe pipeline që ndërtojnë, testojnë dhe publikojnë në çdo push.',
-      capabilities: [
-        'Imazhe Docker për mjedise të riprodhueshme',
-        'CI/CD e automatizuar nga commit-i te publikimi',
-        'Vercel dhe Render me PostgreSQL të menaxhuar',
-      ],
+      summary: 'Kontejnerë, databaza të menaxhuara dhe pipeline që ndërtojnë, testojnë dhe publikojnë në çdo push.',
     },
     mobile: {
       title: 'Aplikacione mobile',
-      summary:
-        'Një bazë e vetme kodi në React Native për iOS dhe Android, e mbështetur nga të njëjtat API si platforma web dhe e përshtatur për përdorim të përditshëm.',
-      capabilities: [
-        'Vendndodhje në kohë reale dhe përpunim në sfond',
-        'Përvoja të ndara për përdoruesit dhe administratorët',
-        'Kujtesa dhe njoftime të bazuara në të dhëna reale',
-      ],
+      summary: 'Një bazë e vetme kodi në React Native për iOS dhe Android, me vendndodhje në kohë reale dhe njoftime.',
     },
     iot: {
       title: 'Hardware dhe IoT',
-      summary:
-        'Softuer që prek botën fizike: prototipe me mikrokontrollues, komunikim mes pajisjeve dhe panelet që i monitorojnë.',
-      capabilities: [
-        'Prototipe me mikrokontrollues në Arduino Uno R4',
-        'Komunikim BLE mesh mes pajisjeve',
-        'Të dhënat e pajisjeve në ndërfaqe web dhe mobile',
-      ],
+      summary: 'Prototipe me mikrokontrollues, komunikim mes pajisjeve dhe panelet që i monitorojnë.',
     },
   },
   process: {
@@ -190,49 +164,33 @@ export const sq: Copy = {
       },
     ],
   },
-  disciplines: ['Arkitekturë', 'Ndërfaqe', 'Të dhëna', 'Publikim'],
-  stack: {
-    label: 'Teknologjitë',
-    title: 'Mjetet me të cilat',
-    accent: 'punoj.',
-    groups: { languages: 'Gjuhët', frameworks: 'Framework-et', infrastructure: 'Infrastruktura' },
-  },
   about: {
     label: 'Rreth meje',
     title: 'Zhvilluesi',
     accent: 'pas JUSA-s.',
-    lead: 'Jam zhvillues full-stack me diplomë në Informatikë dhe JUSA është emri me të cilin punoj. Projektoj dhe ndërtoj faqe web, aplikacione mobile dhe sistemet pas tyre, për biznese dhe klientë të pavarur. E ndjek vetë çdo projekt, nga biseda e parë deri në publikim, dhe i shpjegoj zgjedhjet gjatë rrugës me fjalë të thjeshta.',
+    lead: 'Jam Juliano Sinaj, zhvillues full-stack. Projektoj dhe ndërtoj faqe web, aplikacione mobile dhe sistemet pas tyre, dhe e ndjek vetë çdo projekt, nga biseda e parë deri në publikim.',
     career: 'Karriera',
     milestones: [
       {
         when: 'Aktualisht',
-        title: 'Themelues, inxhinier full-stack',
-        org: 'JUSA',
-        body: 'Arkitektura, zhvillimi, publikimi dhe dizajni i çdo ndërfaqeje që del online.',
-        points: [
-          'Sisteme backend në .NET dhe FastAPI',
-          'Aplikacione web dhe mobile mbi një API të përbashkët',
-          'Publikim me Docker dhe CI/CD',
-        ],
+        title: 'Inxhinier softueri',
+        org: 'Visions Intelligence',
+        href: 'https://visionsintelligence.com',
+        body: 'Agjenci për branding, dizajn dhe zhvillim web në Bruksel.',
         current: true,
       },
       {
-        when: 'Punë për klientë',
-        title: 'Projekte full-stack për klientë',
-        org: 'KROX SHPK · Maria Maria · klientë të pavarur',
-        body: 'Realizim i plotë për bizneset e klientëve, nga kërkesat e para te produkti online: faqe korporative, e-commerce dhe aplikacione mobile.',
-        points: [
-          'Faqe korporative me kontakt të automatizuar',
-          'E-commerce me pagesa Stripe',
-          'Aplikacion për mirëmbajtjen e flotës me gjurmim në kohë reale',
-        ],
+        when: 'Aktualisht',
+        title: 'Themelues, inxhinier full-stack',
+        org: 'JUSA',
+        body: 'Arkitekturë, zhvillim, publikim dhe dizajn ndërfaqesh për projektet e klientëve.',
+        current: true,
       },
       {
         when: 'Korrik 2026',
         title: 'Diplomë në Informatikë',
         org: 'Universiteti i Camerinos (UNICAM)',
-        body: 'Bazë e plotë akademike në inxhinieri softuerike dhe algoritme, e përmbyllur me një tezë mbi një platformë për menaxhimin e pajisjeve IoT.',
-        points: ['Arkitekturë softuerike', 'Algoritme dhe struktura të dhënash', 'Teza: menaxhimi i pajisjeve me MQTT'],
+        body: 'Teza mbi një platformë për menaxhimin e pajisjeve IoT me MQTT.',
       },
     ],
   },
@@ -242,38 +200,24 @@ export const sq: Copy = {
     accent: 'shkruani.',
     items: [
       {
-        q: 'Çfarë lloj projektesh merrni përsipër?',
-        a: 'Marr përsipër projekte në çdo fazë: nga përcaktimi i një MVP-je dhe ndërtimi i produkteve web ose mobile me porosi, te platformat e plota, API-të backend dhe integrimet. Mund të ndihmoj edhe për të optimizuar ose zgjeruar një sistem ekzistues, për të forcuar sigurinë dhe infrastrukturën e tij, ose me mbështetje teknike të vazhdueshme. Qëllimin e punës e përcaktojmë sipas objektivave, afatit dhe teknologjive që përdorni.',
-      },
-      {
         q: 'Me cilat teknologji punoni?',
-        a: 'Teknologjitë e mia kryesore janë .NET, FastAPI, Spring Boot, React, React Native, PostgreSQL, MongoDB dhe Docker. Mund të përshtatem edhe me gjuhë e teknologji të tjera, sipas kërkesave të projektit tuaj.',
+        a: 'Kryesisht .NET, FastAPI, Spring Boot, React, React Native, PostgreSQL, MongoDB dhe Docker. Përshtatem edhe me teknologji të tjera kur projekti juaj e kërkon.',
       },
       {
         q: 'Ku ndodheni?',
-        a: 'Punoj plotësisht në distancë dhe organizoj me kënaqësi takime personale kur është e dobishme: për të sqaruar kërkesat, për të shqyrtuar etapat ose për të rënë dakord për hapat e ardhshëm të projektit.',
+        a: 'Punoj plotësisht në distancë dhe takohemi me kënaqësi personalisht kur i duhet projektit.',
       },
       {
         q: 'A mund të shoh punë që nuk janë publike?',
         a: 'Po. Repository-t private dhe ato të klientëve nuk janë të lidhura këtu, por mund t’jua tregoj në një telefonatë.',
       },
-      {
-        q: 'Çfarë duhet të dërgoj për të filluar?',
-        a: 'Një përshkrim të shkurtër të asaj që ju nevojitet dhe afatin tuaj. Për një bisedë të parë nuk nevojitet një specifikim i plotë.',
-      },
     ],
   },
   contact: {
-    label: 'Nis një projekt',
+    label: 'Kontakt',
     title: 'Niseni projektin tuaj',
     accent: 'këtë javë.',
-    lead: 'Më tregoni qëllimin dhe afatin e projektit tuaj. Do t’i shqyrtoj kërkesat dhe do të caktoj një telefonatë për të diskutuar arkitekturën, teknologjitë dhe dorëzimin.',
-    steps: [
-      'I shqyrtoj kërkesat tuaja brenda një dite pune.',
-      'Diskutojmë arkitekturën, qëllimin dhe prioritetet e dorëzimit.',
-      'Merrni një rrugë të qartë teknike, nga ndërtimi deri në publikim.',
-    ],
-    preferRepository: 'Preferoni një repository?',
+    lead: 'Më tregoni çfarë ju nevojitet dhe afatin tuaj. Ju përgjigjem brenda një dite pune.',
   },
   form: {
     required: 'E detyrueshme',

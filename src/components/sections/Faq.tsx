@@ -15,20 +15,20 @@ export function Faq() {
           <p data-scramble className="meta text-accent">
             {t.faq.label}
           </p>
-          <h2 data-split className="display mt-8 text-[clamp(2.75rem,5.4vw,5.5rem)]">
+          <h2 data-split className="display mt-6 text-title">
             {t.faq.title} <span className="voice text-accent">{t.faq.accent}</span>
           </h2>
         </div>
         <div data-reveal-group className="border-t border-line lg:col-span-7 lg:col-start-6">
           {t.faq.items.map((item) => (
-            <details key={item.q} name="faq" data-reveal-item className="group border-b border-line">
-              <summary className="flex min-h-11 list-none items-center justify-between gap-6 py-7 text-xl transition-colors duration-300 hover:text-accent sm:text-2xl [&::-webkit-details-marker]:hidden">
+            <details key={item.q} name="faq" data-reveal-item className="group border-b border-line last:border-b-0">
+              <summary className="flex min-h-11 list-none items-center justify-between gap-6 py-6 text-lg transition-colors duration-300 hover:text-accent sm:text-xl [&::-webkit-details-marker]:hidden">
                 {item.q}
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-line transition-[background-color,border-color,color] duration-300 group-open:border-accent group-open:bg-accent group-open:text-canvas">
                   <Plus className="size-4 transition-[rotate] duration-500 ease-out-soft group-open:rotate-45" aria-hidden="true" />
                 </span>
               </summary>
-              <p className="faq-answer max-w-2xl pb-8 text-[17px] leading-[1.7] text-muted">{item.a}</p>
+              <p className="faq-answer max-w-2xl pb-7 leading-[1.7] text-muted">{item.a}</p>
             </details>
           ))}
         </div>

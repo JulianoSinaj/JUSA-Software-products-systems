@@ -60,10 +60,7 @@ export function ProjectVisual({ project, still = false }: { project: Project; st
   const reveal = still ? {} : { 'data-reveal-item': '' }
   return (
     <figure className={cn('rounded-[1.25rem] p-6 text-ink sm:p-10', still ? 'border border-line bg-raised' : 'bg-canvas')}>
-      <figcaption className="meta flex justify-between text-faint">
-        <span>{t.work.howBuilt(project.name)}</span>
-        <span className="max-sm:hidden">{t.work.requestPath}</span>
-      </figcaption>
+      <figcaption className="meta text-faint">{t.work.howBuilt(project.name)}</figcaption>
       <ol data-reveal-group={still ? undefined : ''} className="mt-8">
         {project.flow?.map((step, index) => (
           <li key={step.name} {...reveal} className="relative grid grid-cols-[2.5rem_1fr] gap-x-4 pb-6 last:pb-0">
@@ -74,7 +71,7 @@ export function ProjectVisual({ project, still = false }: { project: Project; st
               {index + 1}
             </span>
             <span className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pt-1 pb-5">
-              <span className="display text-2xl sm:text-3xl">{step.name}</span>
+              <span className="display text-xl sm:text-2xl">{step.name}</span>
               <span className="text-sm text-muted">{step.note}</span>
             </span>
           </li>

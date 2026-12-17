@@ -26,27 +26,17 @@ export function Services() {
             <li
               key={id}
               data-reveal-item
-              className="group relative grid content-start gap-4 max-lg:rounded-[1.25rem] max-lg:border max-lg:border-line max-lg:bg-raised max-lg:p-6 lg:grid-cols-12 lg:gap-x-10 lg:border-b lg:border-line lg:py-4"
+              className="group relative grid content-start gap-4 max-lg:rounded-[1.25rem] max-lg:border max-lg:border-line max-lg:bg-raised max-lg:p-6 lg:grid-cols-12 lg:gap-x-10 lg:items-baseline lg:border-b lg:border-line lg:py-8 lg:last:border-b-0 lg:last:pb-0"
             >
               <span
                 aria-hidden="true"
-                className="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-accent transition-[scale] duration-700 ease-out-soft group-hover:scale-x-100 max-lg:hidden"
+                className="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 group-last:hidden bg-accent transition-[scale] duration-700 ease-out-soft group-hover:scale-x-100 max-lg:hidden"
               />
-              <h3 className="display text-[clamp(1.75rem,2.8vw,2.75rem)] transition-[translate] duration-700 ease-out-soft group-hover:translate-x-2 lg:col-span-5">
+              <h3 className="display text-row transition-[translate] duration-700 ease-out-soft group-hover:translate-x-2 lg:col-span-5">
                 {t.solutions[id].title}
               </h3>
-              <div className="lg:col-span-4 lg:pt-2">
-                <p className="text-[15px] leading-[1.7] text-muted">{t.solutions[id].summary}</p>
-                <p className="meta mt-5 text-faint">{stack.join(' · ')}</p>
-              </div>
-              <ul className="space-y-3 text-[15px] lg:col-span-3 lg:pt-2">
-                {t.solutions[id].capabilities.map((capability) => (
-                  <li key={capability} className="flex gap-3 leading-6">
-                    <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" />
-                    {capability}
-                  </li>
-                ))}
-              </ul>
+              <p className="leading-[1.65] text-muted lg:col-span-4">{t.solutions[id].summary}</p>
+              <p className="meta text-faint lg:col-span-3">{stack.join(' · ')}</p>
             </li>
           ))}
         </ul>

@@ -35,15 +35,14 @@ src/
   index.css                    Tailwind import, design tokens (@theme), shared utilities
   i18n/                        All copy: en.ts (default), sq.ts, it.ts, and the
                                language provider (index.tsx)
-  data/                        Language-neutral facts: site, projects, services, stack
+  data/                        Language-neutral facts: site, projects, services
   lib/
     cn.ts                      Class-name joiner
     motion.ts                  GSAP plugins, named eases, durations, data-attribute reveals
     contact.ts                 Form validation rules and delivery (endpoint → mailto)
   components/
     layout/                    Header (with mobile menu), Footer
-    sections/                  Hero, Projects, Services, Process, Stack, About, Faq, Contact
-    sections/Marquee.tsx       Scroll-driven type band
+    sections/                  Hero, Projects, Services, Process, About, Faq, Contact
     motion/                    Terrain (WebGL hero field), SmoothScroll (Lenis), Cursor
     ui/                        Button (magnetic), LanguageSelect, Mark, RailNav, SectionIntro
   hooks/useActiveSection.ts    Highlights the current section in the header

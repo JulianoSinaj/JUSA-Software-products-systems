@@ -221,13 +221,13 @@ export function ProjectSheet({
                   <ProjectVisual project={project} still />
                 </div>
 
-                <Dialog.Title data-sheet-in className="display mt-10 text-[clamp(2.75rem,13vw,4.5rem)]">
+                <Dialog.Title data-sheet-in className="display mt-10 text-[clamp(2.25rem,10vw,3.5rem)]">
                   {project.name}
                 </Dialog.Title>
                 <p data-sheet-in className="voice mt-3 text-xl text-accent">
                   {project.kind}
                 </p>
-                <p data-sheet-in className="mt-6 text-[17px] leading-[1.7] text-muted">
+                <p data-sheet-in className="mt-6 leading-[1.7] text-muted">
                   {project.summary}
                 </p>
 
@@ -284,7 +284,7 @@ export function ProjectSheet({
                     >
                       <span>
                         <span className="meta block text-faint">{t.work.nextProject}</span>
-                        <span className="display mt-3 block text-[clamp(2rem,9vw,3rem)]">
+                        <span className="display mt-3 block text-[clamp(1.75rem,7vw,2.5rem)]">
                           {projects[(index + 1) % projects.length].name}
                         </span>
                       </span>

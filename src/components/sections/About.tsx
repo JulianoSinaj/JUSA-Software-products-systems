@@ -1,50 +1,51 @@
 import { useRef } from 'react'
-import { useRail } from '../../hooks/useRail'
 import { useLocale } from '../../i18n'
 import { cn } from '../../lib/cn'
 import { useSectionMotion } from '../../lib/motion'
-import { RailNav } from '../ui/RailNav'
 import { SectionIntro } from '../ui/SectionIntro'
 
 export function About() {
   const { t } = useLocale()
   const ref = useRef<HTMLElement>(null)
-  const rail = useRail<HTMLOListElement>()
   useSectionMotion(ref)
 
   return (
-    <section ref={ref} id="about" className="border-t border-line section-y">
+    <section ref={ref} id="about" className="section-y">
       <div className="frame">
         <SectionIntro label={t.about.label} title={t.about.title} accent={t.about.accent}>
           {t.about.lead}
         </SectionIntro>
 
-        {/* Below lg: the record as swipeable cards. From lg: ruled rows. */}
-        <ol ref={rail.ref} aria-label={t.about.career} className="rail section-gap lg:border-t lg:border-line">
+        <ol aria-label={t.about.career} className="section-gap border-t border-line">
           {t.about.milestones.map((item) => (
             <li
               key={item.title}
               data-reveal
-              className="grid content-start gap-6 max-lg:rounded-[1.25rem] max-lg:border max-lg:border-line max-lg:bg-raised max-lg:p-6 lg:grid-cols-12 lg:gap-x-10 lg:border-b lg:border-line lg:py-10 lg:last:border-b-0"
+              className="grid gap-3 border-b border-line py-7 last:border-b-0 last:pb-0 lg:grid-cols-12 lg:items-baseline lg:gap-x-10 lg:py-8"
             >
-              <p className={cn('voice text-2xl lg:col-span-3', item.current ? 'text-accent' : 'text-faint')}>{item.when}</p>
+              <p className={cn('voice text-xl lg:col-span-3', item.current ? 'text-accent' : 'text-faint')}>{item.when}</p>
               <div className="lg:col-span-5">
-                <h3 className="display text-[clamp(1.75rem,2.6vw,2.5rem)]">{item.title}</h3>
-                <p className="meta mt-3 text-faint">{item.org}</p>
-                <p className="mt-5 max-w-lg leading-[1.7] text-muted">{item.body}</p>
+                <h3 className="display text-row">{item.title}</h3>
+                <p className="meta mt-3 text-faint">
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-accent"
+                    >
+                      {item.org}
+                      <span className="sr-only"> {t.common.newTab}</span>
+                    </a>
+                  ) : (
+                    item.org
+                  )}
+                </p>
               </div>
-              <ul className="space-y-3 text-[15px] text-muted lg:col-span-4 lg:pt-3">
-                {item.points.map((point) => (
-                  <li key={point} className="flex gap-3">
-                    <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-faint" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
+              <p className="leading-[1.65] text-muted lg:col-span-4">{item.body}</p>
             </li>
           ))}
         </ol>
-        <RailNav rail={rail} noun="milestone" />
       </div>
     </section>
   )

@@ -7,11 +7,9 @@ import { About } from './components/sections/About'
 import { Contact } from './components/sections/Contact'
 import { Faq } from './components/sections/Faq'
 import { Hero } from './components/sections/Hero'
-import { Marquee } from './components/sections/Marquee'
 import { Process } from './components/sections/Process'
 import { Projects } from './components/sections/Projects'
 import { Services } from './components/sections/Services'
-import { Stack } from './components/sections/Stack'
 import { useLocale } from './i18n'
 
 /**
@@ -38,8 +36,6 @@ export default function App() {
           <Projects />
           <Services />
           <Process />
-          <Marquee />
-          <Stack />
           <About />
           <Faq />
         </Fragment>

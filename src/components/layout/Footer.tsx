@@ -45,7 +45,7 @@ export function Footer() {
             </p>
             <a
               href="#contact"
-              className="group display mt-6 inline-flex items-center gap-4 text-[clamp(2.25rem,4.5vw,4rem)] transition-colors duration-300 hover:text-accent"
+              className="group display mt-6 inline-flex items-center gap-4 text-[clamp(1.75rem,3vw,2.75rem)] transition-colors duration-300 hover:text-accent"
             >
               {t.footer.title} <span className="voice">{t.footer.accent}</span>
               <ArrowUpRight

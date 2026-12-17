@@ -44,11 +44,12 @@ section indices, the italic voice, focus, and errors (always with text).
 | Voice | Newsreader Variable, italic | second half of every headline |
 | Annotation | IBM Plex Mono 400/500 | labels, indices, readouts — 11px min, `0.14em`, uppercase |
 
-Display sizes are fluid `clamp()`; headings use `text-wrap: balance`, body `pretty`.
+Display sizes are fluid `clamp()` tokens in `@theme`, one per level: `text-hero` > `text-contact` >
+`text-title` (sections) > `text-name` (projects) > `text-row` (services, record); headings use `text-wrap: balance`, body `pretty`.
 
 **Space & shape:** frame max 90rem, gutters 20/32/48px. Section rhythm deliberately varies
-(hero full-bleed → stack asymmetric two-column → projects contained-then-full-bleed light panel →
-record with an oversized stat → scroll marquee → contact). Radii: none, except pills (buttons) and
+(hero full-bleed → projects contained-then-full-bleed light panel → services in ruled rows → accent
+process band → record → contact). Radii: none, except pills (buttons) and
 the projects panel while it expands. Depth: static film grain, terrain parallax, the panel's
 clip-path expansion.
 
@@ -65,10 +66,9 @@ Scroll-linked beats use `scrub: 1` (smoothed, never `true`).
 | 0.1 | Terrain sweeps in from the lower left (2.6s, `jusa.out`) |
 | 0.3 | Eyebrow + coordinates decode (ScrambleText) |
 | 0.35 | "Engineering beyond" chars rise from masks, *expectation.* follows (split by words then chars, so lines only break between words) |
-| 0.7 | Base rule draws left → right (`jusa.inOut`, 1.4s) |
-| 1.0 | Intro copy, CTAs and footer labels fade up (0.08s stagger) |
+| 1.0 | Intro copy and CTAs fade up (0.08s stagger) |
 
-Headline: `clamp(3.25rem, 10.5vw, 9.75rem)`, leading 0.92. The cap keeps "Engineering beyond" on one line
+Headline: `--text-hero`, leading 0.92. The cap keeps "Engineering beyond" on one line
 inside the 90rem frame. From `lg` the italic line is indented 1.92em so the dot of its "i" sits in the
 word space above, not under a descender.
 
@@ -79,10 +79,8 @@ word space above, not under a descender.
   Screenshots wipe open while the image settles from a slight zoom; the phone fades in and drifts
   with scroll. Code projects show a flow diagram instead.
 - Process (accent band): the track line fills with scroll.
-- About shows text stats, not numbers, so nothing counts up.
 - Footer wordmark rises letter by letter; its trigger uses `clamp(top 92%)` because at the page end
   its top never reaches a fixed viewport line on short screens.
-- Marquee rows move only with scroll, in opposite directions — no autoplay, nothing to pause.
 - Header hides on scroll down, returns on scroll up (never while it holds focus); progress hairline.
 
 **Hover / pointer (fine pointer only)**
@@ -92,7 +90,7 @@ word space above, not under a descender.
 - Project visuals are links with a cursor label; Services rows draw a rule and shift on hover.
 - Terrain lens + survey readout in the hero.
 
-**Swipe rails (below `lg`):** Work, Services, Process and the About record become rows of cards
+**Swipe rails (below `lg`):** Work, Services and Process become rows of cards
 (`rail` utility in `index.css`, state in `useRail`, controls in `RailNav`). Native scroll-snap, one
 card per swipe (`scroll-snap-stop: always`), the next card peeks; a counter, progress line and
 previous/next buttons sit underneath. Desktop layouts are untouched. Work cards open a full-screen
@@ -104,7 +102,7 @@ collapses it into whichever card is current. Lenis stops while it is open.
 closes faster (0.4s). Lenis stops while open.
 
 **Reduced motion:** an inline script only adds `html.has-motion` when motion is allowed; without it
-nothing is pre-hidden, no Lenis, no pointer effects, terrain fully drawn and still, marquee static.
+nothing is pre-hidden, no Lenis, no pointer effects, terrain fully drawn and still.
 
 **Performance:** only `transform`, `opacity`, `clip-path` (and `filter` never on large areas). The
 terrain redraws only when its state changes and stops when off-screen.
@@ -120,8 +118,10 @@ terrain redraws only when its state changes and stops when off-screen.
 
 ## 4. Section order
 
-Hero → Work (5 case studies + "Also built") → Services → Process → Marquee → Stack → About → FAQ →
-Contact → Footer.
+Hero → Work (6 case studies) → Services → Process → About → FAQ → Contact → Footer.
+
+Say each thing once: technologies live on the projects and services, the way of working lives in
+Process, and project highlights show only in the mobile project sheet.
 
 ## 5. Visual QA (Playwright scripts, production build)
 

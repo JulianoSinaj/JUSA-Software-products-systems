@@ -1,7 +1,6 @@
 import type { ProjectId } from '../data/projects'
 import type { NavId } from '../data/site'
 import type { SolutionId } from '../data/solutions'
-import type { StackGroupId } from '../data/stack'
 
 /**
  * English copy: the default language, and the shape every other language
@@ -21,7 +20,7 @@ export interface Copy {
   nav: Record<NavId | 'contact', string>
   navLabels: { main: string; footer: string }
   /** Controls under a swipe rail. Whole phrases, because adjectives agree with the noun. */
-  rail: Record<'project' | 'service' | 'step' | 'milestone', { item: string; previous: string; next: string }>
+  rail: Record<'project' | 'service' | 'step', { item: string; previous: string; next: string }>
   railOf: string
   hero: {
     role: string
@@ -29,8 +28,6 @@ export interface Copy {
     accent: string
     intro: string
     seeWork: string
-    approach: string
-    scope: string
   }
   work: {
     label: string
@@ -68,7 +65,7 @@ export interface Copy {
     }
   >
   services: { label: string; title: string; accent: string; lead: string }
-  solutions: Record<SolutionId, { title: string; summary: string; capabilities: string[] }>
+  solutions: Record<SolutionId, { title: string; summary: string }>
   process: {
     label: string
     title: string
@@ -76,15 +73,13 @@ export interface Copy {
     list: string
     steps: { title: string; body: string }[]
   }
-  disciplines: string[]
-  stack: { label: string; title: string; accent: string; groups: Record<StackGroupId, string> }
   about: {
     label: string
     title: string
     accent: string
     lead: string
     career: string
-    milestones: { when: string; title: string; org: string; body: string; points: string[]; current?: boolean }[]
+    milestones: { when: string; title: string; org: string; href?: string; body: string; current?: boolean }[]
   }
   faq: { label: string; title: string; accent: string; items: { q: string; a: string }[] }
   contact: {
@@ -92,8 +87,6 @@ export interface Copy {
     title: string
     accent: string
     lead: string
-    steps: string[]
-    preferRepository: string
   }
   form: {
     required: string
@@ -154,7 +147,6 @@ export const en: Copy = {
     project: { item: 'project', previous: 'Previous project', next: 'Next project' },
     service: { item: 'service', previous: 'Previous service', next: 'Next service' },
     step: { item: 'step', previous: 'Previous step', next: 'Next step' },
-    milestone: { item: 'milestone', previous: 'Previous milestone', next: 'Next milestone' },
   },
   railOf: 'of',
   hero: {
@@ -163,11 +155,9 @@ export const en: Copy = {
     accent: 'Engineering',
     intro: 'I don’t just write code. I connect the dots, from idea to the screen in your hand.',
     seeWork: 'See the work',
-    approach: 'Plan · Design · Build',
-    scope: 'Architecture · Interface · Deployment',
   },
   work: {
-    label: 'Selected work',
+    label: 'Work',
     title: 'Selected work,',
     accent: 'live and in code.',
     lead: 'Client sites you can visit, and engineering systems whose source you can read.',
@@ -193,34 +183,35 @@ export const en: Copy = {
     'li-ro': {
       kind: 'Restaurant website in Panaja, Vlorë',
       summary:
-        'A site for a steak and seafood taverna among the olive groves: guests read the menu, find the place and reserve a table by phone or message.',
+        'Guests read the menu, find the taverna and reserve a table by phone or message.',
       highlights: ['Albanian and English', 'Menu with prices', 'Reservations by phone, WhatsApp or Viber'],
       linkLabel: 'Visit the live site',
     },
     krox: {
       kind: 'Corporate website for a construction company in Vlorë',
       summary:
-        'A site that presents KROX SHPK from design to final inspection, with its services, its building projects and a way to get in touch.',
+        'Presents the company’s services and building projects, from design to final inspection.',
       highlights: ['Albanian, English and Italian', 'Project portfolio by category', 'Careers page'],
       linkLabel: 'Visit the live site',
     },
     ionis: {
       kind: 'Residence and hotel tower in Vlorë. First demo, unfinished',
       summary:
-        'This is the first demo, and the site is not finished yet. Visitors explore a 28-story waterfront tower, pick a floor and see its height, its view and which residences are free.',
+        'Visitors explore a 28-story waterfront tower, pick a floor and see its view and which residences are free.',
       highlights: ['Interactive floor-by-floor tower', 'Availability for each level', 'Day and night views of the shore'],
       linkLabel: 'Visit the first demo',
     },
     'maria-maria': {
       kind: 'Boutique wine e-commerce',
-      summary: 'A storefront for Italian boutique wines sold in Germany, where each label gets its own story.',
+      summary:
+        'Italian boutique wines sold in Germany, where each label gets its own story.',
       highlights: ['Story-led landing pages', 'Stripe payments', 'Wine region maps'],
       linkLabel: 'Visit the live site',
     },
     'school-library': {
       kind: 'Library management Web API',
       summary:
-        'A digital library where teachers upload material and students download it, with admin oversight and audit logging.',
+        'Teachers upload material and students download it, with admin oversight and audit logging.',
       highlights: ['Clean Architecture and CQRS', 'JWT in HTTP-only cookies', 'Containerised with Docker'],
       linkLabel: 'Read the code',
       flow: [
@@ -233,7 +224,7 @@ export const en: Copy = {
     'iot-dashboard': {
       kind: 'Environmental monitoring, University of Camerino',
       summary:
-        'Temperature, humidity, CO₂ and light readings from university rooms, stored for history and streamed live to the browser.',
+        'Temperature, humidity, CO₂ and light readings from university rooms, stored and streamed live to the browser.',
       highlights: ['MQTT ingestion', 'Live updates over WebSocket', 'Building, floor and room drill-down'],
       linkLabel: 'Read the code',
       flow: [
@@ -248,48 +239,24 @@ export const en: Copy = {
     label: 'Services',
     title: 'What I can build',
     accent: 'for you.',
-    lead: 'One developer across the whole product, so the database, the API and the screen are designed to fit each other.',
+    lead: 'One developer across the whole product, so every part fits the others.',
   },
   solutions: {
     web: {
       title: 'Web & API architecture',
-      summary:
-        'Backend systems designed around clear contracts: typed APIs, layered services and web interfaces that hold up under real traffic and real change.',
-      capabilities: [
-        'RESTful services with versioned, documented contracts',
-        'Secure service boundaries and authentication',
-        'Responsive web front ends wired to the same API',
-      ],
+      summary: 'Typed APIs, clear service layers and web interfaces that hold up under real traffic.',
     },
     cloud: {
       title: 'Cloud & delivery',
-      summary:
-        'From repository to running service without manual steps. Containers, managed databases and pipelines that build, test and ship on every push.',
-      capabilities: [
-        'Docker images for reproducible environments',
-        'Automated CI/CD from commit to release',
-        'Vercel and Render with managed PostgreSQL',
-      ],
+      summary: 'Containers, managed databases and pipelines that build, test and ship on every push.',
     },
     mobile: {
       title: 'Mobile applications',
-      summary:
-        'One React Native codebase for iOS and Android, backed by the same APIs as the web platform and tuned for everyday use.',
-      capabilities: [
-        'Real-time location and background processing',
-        'Separate experiences for individual users and admins',
-        'Reminders and notifications driven by live data',
-      ],
+      summary: 'One React Native codebase for iOS and Android, with live location and notifications.',
     },
     iot: {
       title: 'Hardware & IoT',
-      summary:
-        'Software that reaches the physical world: microcontroller prototypes, device-to-device communication and the dashboards that monitor them.',
-      capabilities: [
-        'Microcontroller prototyping on Arduino Uno R4',
-        'BLE mesh communication between devices',
-        'Device data surfaced in web and mobile interfaces',
-      ],
+      summary: 'Microcontroller prototypes, device-to-device communication and the dashboards that monitor them.',
     },
   },
   process: {
@@ -316,49 +283,33 @@ export const en: Copy = {
       },
     ],
   },
-  disciplines: ['Architecture', 'Interface', 'Data', 'Delivery'],
-  stack: {
-    label: 'Stack',
-    title: 'Tools I',
-    accent: 'work with.',
-    groups: { languages: 'Languages', frameworks: 'Frameworks', infrastructure: 'Infrastructure' },
-  },
   about: {
     label: 'About',
     title: 'The developer',
     accent: 'behind JUSA.',
-    lead: 'I’m a full-stack developer with a degree in Computer Science, and JUSA is the name I work under. I design and build websites, mobile apps and the systems behind them for businesses and independent clients. I follow each project myself, from the first conversation to launch, and I explain the choices along the way in plain language.',
+    lead: 'I’m Juliano Sinaj, a full-stack developer. I design and build websites, mobile apps and the systems behind them, and I follow each project myself, from the first conversation to launch.',
     career: 'Career',
     milestones: [
       {
         when: 'Present',
-        title: 'Founder, full-stack engineer',
-        org: 'JUSA',
-        body: 'Architecture, implementation, deployment and the design of every interface that ships.',
-        points: [
-          'Backend systems in .NET and FastAPI',
-          'Web and mobile clients on a shared API',
-          'Delivery with Docker and CI/CD',
-        ],
+        title: 'Software engineer',
+        org: 'Visions Intelligence',
+        href: 'https://visionsintelligence.com',
+        body: 'Branding, web design and development agency in Brussels.',
         current: true,
       },
       {
-        when: 'Client work',
-        title: 'Full-stack client delivery',
-        org: 'KROX SHPK · Maria Maria · independent clients',
-        body: 'End-to-end delivery for client businesses, from first requirements to a live product: corporate websites, e-commerce and mobile applications.',
-        points: [
-          'Corporate site with automated contact flows',
-          'E-commerce with Stripe payments',
-          'Fleet maintenance app with live tracking',
-        ],
+        when: 'Present',
+        title: 'Founder, full-stack engineer',
+        org: 'JUSA',
+        body: 'Architecture, development, deployment and interface design for client projects.',
+        current: true,
       },
       {
         when: 'July 2026',
         title: 'Degree in Computer Science',
         org: 'University of Camerino (UNICAM)',
-        body: 'A formal grounding in software engineering and algorithms, completed with a thesis on an IoT device management platform.',
-        points: ['Software architecture', 'Algorithms and data structures', 'Thesis: MQTT device management'],
+        body: 'Thesis on a platform for managing IoT devices over MQTT.',
       },
     ],
   },
@@ -368,38 +319,24 @@ export const en: Copy = {
     accent: 'write.',
     items: [
       {
-        q: 'What kind of projects do you take on?',
-        a: 'I take on projects at every stage, from shaping an MVP and building custom web or mobile products to delivering full-scale platforms, backend APIs, and integrations. I can also help optimise or scale an existing system, strengthen its security and infrastructure, or provide ongoing engineering support. We can shape the scope around your goals, timeline, and existing stack.',
-      },
-      {
         q: 'Which technologies do you work in?',
-        a: 'My core stack includes .NET, FastAPI, Spring Boot, React, React Native, PostgreSQL, MongoDB, and Docker. I can also adapt to other languages and technologies to meet your project requirements.',
+        a: 'Mainly .NET, FastAPI, Spring Boot, React, React Native, PostgreSQL, MongoDB and Docker. I can adapt to other technologies when your project needs it.',
       },
       {
         q: 'Where are you based?',
-        a: 'I work fully remotely and am happy to arrange in-person meetings when useful, whether to clarify requirements, review milestones, or align on the next project steps.',
+        a: 'I work fully remotely, and I’m happy to meet in person when it helps the project.',
       },
       {
         q: 'Can I see work that is not public?',
         a: 'Yes. Client and private repositories are not linked here, but I can walk you through them on a call.',
       },
-      {
-        q: 'What should I send to get started?',
-        a: 'A short description of what you need and your timeline. A full specification is not necessary for a first conversation.',
-      },
     ],
   },
   contact: {
-    label: 'Start a project',
+    label: 'Contact',
     title: 'Start your project',
     accent: 'this week.',
-    lead: 'Tell me your project scope and timeline. I will review your requirements and arrange a call to discuss architecture, stack, and delivery.',
-    steps: [
-      'I review your requirements within one business day.',
-      'We discuss architecture, scope, and delivery priorities.',
-      'You receive a clear technical path from build to production.',
-    ],
-    preferRepository: 'Prefer a repository?',
+    lead: 'Tell me what you need and your timeline. I’ll reply within one business day.',
   },
   form: {
     required: 'Required',

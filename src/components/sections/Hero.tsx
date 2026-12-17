@@ -25,7 +25,6 @@ function HeroContent() {
         .add(scramble(label), 0.15)
         .add(scramble(coords), 0.3)
         .from(title.chars, { yPercent: 120, duration: duration.hero, stagger: stagger.chars * 0.8 }, 0.35)
-        .from(q('[data-hero-rule]'), { scaleX: 0, transformOrigin: '0% 50%', duration: 1.4, ease: ease.inOut }, 0.7)
         .from(q('[data-hero-fade]'), { autoAlpha: 0, y: 24, duration: duration.reveal, stagger: stagger.items }, 1)
 
       // Leaving: the content drifts down and dims while the terrain tilts.
@@ -52,7 +51,7 @@ function HeroContent() {
       </div>
 
       <div className="my-auto py-16">
-        <h1 data-hero-in className="display text-[clamp(3.25rem,10.5vw,9.75rem)] leading-[0.92] tracking-[-0.06em]">
+        <h1 data-hero-in className="display text-hero leading-[0.92] tracking-[-0.06em]">
           <span data-title className="block">
             {t.hero.title}
           </span>
@@ -74,16 +73,6 @@ function HeroContent() {
               {t.common.startProject}
             </ButtonLink>
           </div>
-        </div>
-      </div>
-
-      <div>
-        <div data-hero-rule className="h-px bg-line" />
-        <div data-hero-fade data-hero-in className="meta flex items-center justify-between gap-6 pt-5 text-faint">
-          <a href="#work" className="inline-flex min-h-11 items-center gap-4 transition-colors hover:text-ink">
-            {t.hero.approach}
-          </a>
-          <span className="max-sm:hidden">{t.hero.scope}</span>
         </div>
       </div>
     </div>

@@ -49,7 +49,7 @@ export function Process() {
                   data-reveal-item
                   className="max-lg:rounded-[1.25rem] max-lg:border max-lg:border-canvas/25 max-lg:p-6 lg:pt-10"
                 >
-                  <h3 className="display flex items-center justify-between gap-3 text-3xl">
+                  <h3 className="display flex items-center justify-between gap-3 text-2xl">
                     {step.title}
                     <StepIcon className="size-5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                   </h3>
