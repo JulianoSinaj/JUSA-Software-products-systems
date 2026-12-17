@@ -1,6 +1,7 @@
 import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import { useRef } from 'react'
-import { navLinks, site } from '../../data/site'
+import { navIds, site } from '../../data/site'
+import { useLocale } from '../../i18n'
 import { SplitText, ease, gsap, motionEnabled, padMasks, useGSAP, useSectionMotion } from '../../lib/motion'
 import { scrollToId } from '../motion/SmoothScroll'
 
@@ -8,6 +9,7 @@ const linkClass = 'group inline-flex min-h-11 items-center gap-2 transition-colo
 
 export function Footer() {
   const ref = useRef<HTMLElement>(null)
+  const { t } = useLocale()
   useSectionMotion(ref)
 
   // The oversized signature rises letter by letter as the footer arrives.
@@ -39,13 +41,13 @@ export function Footer() {
         <div className="grid gap-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-10">
           <div className="sm:col-span-2 lg:col-span-6">
             <p data-scramble className="meta text-faint">
-              Have a project in mind?
+              {t.footer.question}
             </p>
             <a
               href="#contact"
               className="group display mt-6 inline-flex items-center gap-4 text-[clamp(2.25rem,4.5vw,4rem)] transition-colors duration-300 hover:text-accent"
             >
-              Start a <span className="voice">conversation</span>
+              {t.footer.title} <span className="voice">{t.footer.accent}</span>
               <ArrowUpRight
                 className="size-[0.6em] transition-[rotate] duration-500 ease-out-soft group-hover:rotate-45"
                 aria-hidden="true"
@@ -53,23 +55,21 @@ export function Footer() {
             </a>
           </div>
 
-          <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-8">
-            <p className="meta text-faint">Index</p>
+          <nav aria-label={t.navLabels.footer} className="lg:col-span-2 lg:col-start-8">
+            <p className="meta text-faint">{t.footer.index}</p>
             <ul className="mt-4">
-              {[...navLinks, { id: 'contact', label: 'Contact' }].map(
-                (link) => (
-                  <li key={link.id}>
-                    <a href={`#${link.id}`} className={linkClass}>
-                      {link.label}
-                    </a>
-                  </li>
-                ),
-              )}
+              {([...navIds, 'contact'] as const).map((id) => (
+                <li key={id}>
+                  <a href={`#${id}`} className={linkClass}>
+                    {t.nav[id]}
+                  </a>
+                </li>
+              ))}
             </ul>
           </nav>
 
           <div className="lg:col-span-3">
-            <p className="meta text-faint">Elsewhere</p>
+            <p className="meta text-faint">{t.footer.elsewhere}</p>
             <ul className="mt-4">
               {contacts.map((item) => (
                 <li key={item.label}>
@@ -79,7 +79,7 @@ export function Footer() {
                       className="size-3.5 transition-[translate] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       aria-hidden="true"
                     />
-                    {item.external && <span className="sr-only">(opens in a new tab)</span>}
+                    {item.external && <span className="sr-only">{t.common.newTab}</span>}
                   </a>
                 </li>
               ))}
@@ -96,7 +96,7 @@ export function Footer() {
             onClick={() => scrollToId('home')}
             className="group inline-flex min-h-11 items-center gap-3 transition-colors hover:text-ink"
           >
-            Back to top
+            {t.footer.backToTop}
             <span className="flex size-8 items-center justify-center rounded-full border border-line transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-canvas">
               <ArrowUp className="size-3.5" aria-hidden="true" />
             </span>

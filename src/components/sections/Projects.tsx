@@ -1,7 +1,8 @@
 import { ArrowUpRight, Plus } from 'lucide-react'
 import { useCallback, useRef, useState } from 'react'
-import { projects, type Project } from '../../data/projects'
+import { projectsIn, type Project } from '../../data/projects'
 import { useRail } from '../../hooks/useRail'
+import { useLocale } from '../../i18n'
 import { cn } from '../../lib/cn'
 import { ease, gsap, motionEnabled, useGSAP, useSectionMotion } from '../../lib/motion'
 import { ButtonLink } from '../ui/Button'
@@ -12,6 +13,7 @@ import { isCode, ProjectVisual } from './ProjectVisual'
 
 /** A project as a mobile card: picture on top, name, and a cue to open it. */
 function ProjectCard({ project, index, onOpen, cardRef }: { project: Project; index: number; onOpen: () => void; cardRef: (node: HTMLButtonElement | null) => void }) {
+  const { t } = useLocale()
   const code = project.href ? isCode(project.href) : false
   return (
     <button
@@ -36,7 +38,7 @@ function ProjectCard({ project, index, onOpen, cardRef }: { project: Project; in
         </span>
       ) : (
         <span aria-hidden="true" className="flex aspect-[16/10] flex-col justify-center border-b border-line bg-raised px-5">
-          <span className="meta text-faint">Request path</span>
+          <span className="meta text-faint">{t.work.requestPath}</span>
           <span className="mt-3 block">
             {project.flow?.map((step, i) => (
               <span key={step.name} className="flex items-center gap-3 py-1 text-[15px]">
@@ -52,12 +54,12 @@ function ProjectCard({ project, index, onOpen, cardRef }: { project: Project; in
       <span className="flex flex-1 flex-col p-5">
         <span className="meta flex justify-between text-faint">
           <span className="text-accent">{String(index + 1).padStart(2, '0')}</span>
-          <span>{code ? 'Source code' : 'Live site'}</span>
+          <span>{code ? t.work.sourceCode : project.demo ? t.work.firstDemo : t.work.liveSite}</span>
         </span>
         <span className="display mt-5 block text-[2.25rem]">{project.name}</span>
         <span className="voice mt-2 mb-6 block text-lg leading-snug text-accent">{project.kind}</span>
         <span className="mt-auto flex items-center justify-between border-t border-line pt-4">
-          <span className="meta">View project</span>
+          <span className="meta">{t.work.viewProject}</span>
           <span className="flex size-10 items-center justify-center rounded-full bg-paper text-canvas">
             <Plus className="size-4" aria-hidden="true" />
           </span>
@@ -68,6 +70,8 @@ function ProjectCard({ project, index, onOpen, cardRef }: { project: Project; in
 }
 
 export function Projects() {
+  const { t } = useLocale()
+  const projects = projectsIn(t)
   const ref = useRef<HTMLElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const rail = useRail<HTMLOListElement>()
@@ -112,15 +116,15 @@ export function Projects() {
     <section ref={ref} id="work" className="relative">
       <div ref={panelRef} className="isolate bg-paper section-y text-canvas">
         <div className="frame">
-          <SectionIntro label="Selected work" title="Selected work," accent="live and in code." tone="light">
-            Client sites you can visit, and engineering systems whose source you can read.
+          <SectionIntro label={t.work.label} title={t.work.title} accent={t.work.accent} tone="light">
+            {t.work.lead}
           </SectionIntro>
 
           {/* Below lg: a rail of cards; tapping one opens the full project. */}
           <div className="section-gap lg:hidden">
-            <ol ref={rail.ref} data-reveal-group className="rail" aria-label="Projects">
+            <ol ref={rail.ref} data-reveal-group className="rail" aria-label={t.work.list}>
               {projects.map((project, index) => (
-                <li key={project.name} data-reveal-item>
+                <li key={project.id} data-reveal-item>
                   <ProjectCard
                     project={project}
                     index={index}
@@ -139,7 +143,7 @@ export function Projects() {
           <ol className="section-gap space-y-28 max-lg:hidden">
             {projects.map((project, index) => (
               <li
-                key={project.name}
+                key={project.id}
                 className="grid gap-8 lg:grid-cols-12 lg:grid-rows-[1fr_auto_auto_1fr] lg:items-center lg:gap-x-10 lg:gap-y-0"
               >
                 {/* Mobile reads title → screenshot → details; on desktop the title sits atop the text column, centred beside the visual. */}
@@ -166,7 +170,7 @@ export function Projects() {
                       </li>
                     ))}
                   </ul>
-                  <ul data-reveal-item className="mt-5 flex flex-wrap gap-2" aria-label="Built with">
+                  <ul data-reveal-item className="mt-5 flex flex-wrap gap-2" aria-label={t.work.builtWith}>
                     {project.stack.map((item) => (
                       <li key={item} className="meta rounded-full border border-canvas/20 px-3 py-1.5 text-faint-on-light">
                         {item}
@@ -178,7 +182,7 @@ export function Projects() {
                       <ButtonLink href={project.href} target="_blank" rel="noreferrer" variant="dark">
                         {project.linkLabel}
                         <ArrowUpRight className="size-4" aria-hidden="true" />
-                        <span className="sr-only">for {project.name} (opens in a new tab)</span>
+                        <span className="sr-only">{t.work.linkContext(project.name)}</span>
                       </ButtonLink>
                     </div>
                   )}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { navLinks } from '../data/site'
+import { navIds } from '../data/site'
 
 /** Id of the nav section currently crossing the upper part of the viewport. */
 export function useActiveSection() {
@@ -8,11 +8,11 @@ export function useActiveSection() {
   useEffect(() => {
     const update = () => {
       const line = window.innerHeight * 0.35
-      const current = navLinks.find(({ id }) => {
+      const current = navIds.find((id) => {
         const box = document.getElementById(id)?.getBoundingClientRect()
         return box && box.top <= line && box.bottom > line
       })
-      setActive(current?.id ?? '')
+      setActive(current ?? '')
     }
     update()
     window.addEventListener('scroll', update, { passive: true })

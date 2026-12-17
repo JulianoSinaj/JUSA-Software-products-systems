@@ -2,6 +2,7 @@ import * as Dialog from '@radix-ui/react-dialog'
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react'
 import { useCallback, useEffect, useLayoutEffect, useRef, type KeyboardEvent, type TouchEvent } from 'react'
 import type { Project } from '../../data/projects'
+import { useLocale } from '../../i18n'
 import { ease, gsap, motionEnabled } from '../../lib/motion'
 import { getLenis } from '../motion/SmoothScroll'
 import { ButtonLink } from '../ui/Button'
@@ -53,6 +54,7 @@ export function ProjectSheet({
   onIndexChange: (index: number) => void
   onClose: () => void
 }) {
+  const { t } = useLocale()
   const sheet = useRef<HTMLDivElement | null>(null)
   const body = useRef<HTMLElement>(null)
   /** +1 when moving to the next project, -1 to the previous one. */
@@ -205,10 +207,10 @@ export function ProjectSheet({
               <div className="sticky top-0 z-10 border-b border-line bg-canvas/85 backdrop-blur-md">
                 <div data-sheet-in data-sheet-bar className="frame flex h-[4.5rem] items-center justify-between gap-4">
                   <p className="meta text-faint tabular-nums">
-                    Selected work · {pad(index + 1)} / {pad(projects.length)}
+                    {t.work.label} · {pad(index + 1)} / {pad(projects.length)}
                   </p>
                   <Dialog.Close className="meta inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 transition-[scale,background-color] duration-150 ease-out-soft select-none active:scale-[0.96] active:bg-ink/10">
-                    Close
+                    {t.common.close}
                     <X className="size-3.5" aria-hidden="true" />
                   </Dialog.Close>
                 </div>
@@ -230,7 +232,7 @@ export function ProjectSheet({
                 </p>
 
                 <div data-sheet-in className="mt-9">
-                  <h3 className="meta text-faint">Highlights</h3>
+                  <h3 className="meta text-faint">{t.work.highlights}</h3>
                   <ul className="mt-3 border-t border-line">
                     {project.highlights.map((item) => (
                       <li key={item} className="flex gap-4 border-b border-line py-3.5 text-[15px]">
@@ -242,7 +244,7 @@ export function ProjectSheet({
                 </div>
 
                 <div data-sheet-in className="mt-8">
-                  <h3 className="meta text-faint">Built with</h3>
+                  <h3 className="meta text-faint">{t.work.builtWith}</h3>
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {project.stack.map((item) => (
                       <li key={item} className="meta rounded-full border border-line px-3 py-1.5 text-muted">
@@ -257,7 +259,7 @@ export function ProjectSheet({
                     <ButtonLink href={project.href} target="_blank" rel="noreferrer" className="w-full">
                       {project.linkLabel}
                       <ArrowUpRight className="size-4" aria-hidden="true" />
-                      <span className="sr-only">for {project.name} (opens in a new tab)</span>
+                      <span className="sr-only">{t.work.linkContext(project.name)}</span>
                     </ButtonLink>
                   </div>
                 )}
@@ -271,9 +273,9 @@ export function ProjectSheet({
                         className="meta -my-3 inline-flex min-h-11 items-center gap-2 transition-[opacity] duration-150 select-none active:opacity-60"
                       >
                         <ArrowLeft className="size-3.5" aria-hidden="true" />
-                        Previous
+                        {t.work.previous}
                       </button>
-                      <span aria-hidden="true">Swipe ← → for more</span>
+                      <span aria-hidden="true">{t.work.swipe}</span>
                     </p>
                     <button
                       type="button"
@@ -281,7 +283,7 @@ export function ProjectSheet({
                       className="mt-6 flex w-full items-center justify-between gap-6 text-left transition-[opacity] duration-150 select-none active:opacity-60"
                     >
                       <span>
-                        <span className="meta block text-faint">Next project</span>
+                        <span className="meta block text-faint">{t.work.nextProject}</span>
                         <span className="display mt-3 block text-[clamp(2rem,9vw,3rem)]">
                           {projects[(index + 1) % projects.length].name}
                         </span>

@@ -25,10 +25,6 @@ export const site: SiteConfig = {
   },
 }
 
-export const navLinks = [
-  { id: 'work', label: 'Work' },
-  { id: 'services', label: 'Services' },
-  { id: 'process', label: 'Process' },
-  { id: 'about', label: 'About' },
-  { id: 'faq', label: 'FAQ' },
-] as const
+/** Sections in the main navigation, in order. Labels live in `src/i18n/`. */
+export const navIds = ['work', 'services', 'process', 'about', 'faq'] as const
+export type NavId = (typeof navIds)[number]

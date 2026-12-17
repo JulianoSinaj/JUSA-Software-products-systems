@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import type { Rail } from '../../hooks/useRail'
+import { useLocale, type Copy } from '../../i18n'
 import { cn } from '../../lib/cn'
 
 type Tone = 'dark' | 'light' | 'accent'
@@ -20,8 +21,10 @@ const tones: Record<Tone, { text: string; track: string; fill: string; button: s
  * only, where the rail is active. Swiping is the main gesture; the buttons
  * are for anyone who does not swipe, and for keyboards.
  */
-export function RailNav({ rail, noun, tone = 'dark', className }: { rail: Rail; noun: string; tone?: Tone; className?: string }) {
+export function RailNav({ rail, noun, tone = 'dark', className }: { rail: Rail; noun: keyof Copy['rail']; tone?: Tone; className?: string }) {
   const { index, count, go } = rail
+  const { t } = useLocale()
+  const labels = t.rail[noun]
   const style = tones[tone]
   const pad = (n: number) => String(n).padStart(2, '0')
   if (count < 2) return null
@@ -29,9 +32,9 @@ export function RailNav({ rail, noun, tone = 'dark', className }: { rail: Rail; 
   return (
     <div className={cn('mt-6 flex items-center gap-5 lg:hidden', className)}>
       <p className={cn('meta shrink-0 tabular-nums', style.text)} aria-live="polite" aria-atomic="true">
-        <span className="sr-only">{noun} </span>
+        <span className="sr-only">{labels.item} </span>
         {pad(index + 1)} <span aria-hidden="true">/</span>
-        <span className="sr-only">of</span> {pad(count)}
+        <span className="sr-only">{t.railOf}</span> {pad(count)}
       </p>
       <div aria-hidden="true" className={cn('relative h-px flex-1 overflow-hidden', style.track)}>
         <div
@@ -41,8 +44,8 @@ export function RailNav({ rail, noun, tone = 'dark', className }: { rail: Rail; 
       </div>
       <div className="flex shrink-0 gap-2">
         {[
-          { label: `Previous ${noun}`, Icon: ArrowLeft, to: index - 1, disabled: index === 0 },
-          { label: `Next ${noun}`, Icon: ArrowRight, to: index + 1, disabled: index === count - 1 },
+          { label: labels.previous, Icon: ArrowLeft, to: index - 1, disabled: index === 0 },
+          { label: labels.next, Icon: ArrowRight, to: index + 1, disabled: index === count - 1 },
         ].map(({ label, Icon, to, disabled }) => (
           <button
             key={label}

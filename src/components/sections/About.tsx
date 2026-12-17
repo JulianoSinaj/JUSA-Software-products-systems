@@ -1,13 +1,13 @@
 import { useRef } from 'react'
-import { milestones } from '../../data/experience'
-import { stats } from '../../data/stats'
 import { useRail } from '../../hooks/useRail'
+import { useLocale } from '../../i18n'
 import { cn } from '../../lib/cn'
 import { useSectionMotion } from '../../lib/motion'
 import { RailNav } from '../ui/RailNav'
 import { SectionIntro } from '../ui/SectionIntro'
 
 export function About() {
+  const { t } = useLocale()
   const ref = useRef<HTMLElement>(null)
   const rail = useRail<HTMLOListElement>()
   useSectionMotion(ref)
@@ -15,14 +15,12 @@ export function About() {
   return (
     <section ref={ref} id="about" className="border-t border-line section-y">
       <div className="frame">
-        <SectionIntro label="About" title="The developer" accent="behind JUSA.">
-          Through JUSA, I make the work clear: what your project needs, what I can provide, and how architecture,
-          interface design, implementation, and deployment fit together. I explain the options and guide you along a
-          practical path from idea to production.
+        <SectionIntro label={t.about.label} title={t.about.title} accent={t.about.accent}>
+          {t.about.lead}
         </SectionIntro>
 
         <ul data-reveal-group className="section-gap grid border-y border-line sm:grid-cols-3">
-          {stats.map((stat, index) => (
+          {t.about.stats.map((stat, index) => (
             <li key={stat.value} data-reveal-item className={cn('py-8 sm:px-8', index > 0 ? 'border-line max-sm:border-t sm:border-l' : 'sm:pl-0')}>
               <strong className="display block text-[clamp(2rem,3vw,2.75rem)]">{stat.value}</strong>
               <span className="mt-2 block text-[15px] text-muted">{stat.label}</span>
@@ -31,8 +29,8 @@ export function About() {
         </ul>
 
         {/* Below lg: the record as swipeable cards. From lg: ruled rows. */}
-        <ol ref={rail.ref} aria-label="Career" className="rail max-lg:mt-10 lg:mt-6">
-          {milestones.map((item) => (
+        <ol ref={rail.ref} aria-label={t.about.career} className="rail max-lg:mt-10 lg:mt-6">
+          {t.about.milestones.map((item) => (
             <li
               key={item.title}
               data-reveal

@@ -37,9 +37,24 @@ export function finePointer(): boolean {
   return window.matchMedia('(hover: hover) and (pointer: fine)').matches
 }
 
-/** Grows SplitText masks so descenders and italic overhang are not clipped. */
+/**
+ * Grows SplitText masks so dots, accents, descenders and italic overhang are
+ * not clipped. Negative margins cancel the padding, so nothing moves. Stacked
+ * line masks are blocks whose margins collapse into the larger one, so from
+ * the second line on the top margin has to cancel both paddings.
+ */
 export function padMasks(masks: Element[]) {
-  gsap.set(masks, { paddingBottom: '0.16em', marginBottom: '-0.16em', paddingRight: '0.12em', marginRight: '-0.12em' })
+  masks.forEach((mask, i) => {
+    const stacked = i > 0 && getComputedStyle(mask).display === 'block'
+    gsap.set(mask, {
+      paddingTop: '0.12em',
+      marginTop: stacked ? '-0.28em' : '-0.12em',
+      paddingBottom: '0.16em',
+      marginBottom: '-0.16em',
+      paddingRight: '0.12em',
+      marginRight: '-0.12em',
+    })
+  })
 }
 
 /** Decodes a mono label in place. Text length never changes, so nothing shifts. */

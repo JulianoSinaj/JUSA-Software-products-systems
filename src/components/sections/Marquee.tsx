@@ -1,16 +1,16 @@
 import { Fragment, useRef } from 'react'
+import { useLocale } from '../../i18n'
 import { gsap, motionEnabled, useGSAP } from '../../lib/motion'
 import { Mark } from '../ui/Mark'
 
-const disciplines = ['Architecture', 'Interface', 'Data', 'Delivery']
-
 function Line({ voice }: { voice?: boolean }) {
+  const { t } = useLocale()
   // Repeated so the track never runs out of text while it moves.
   return (
     <div data-track className="flex w-max items-center gap-[0.35em] pr-[0.35em] whitespace-nowrap">
       {[0, 1, 2].map((copy) => (
         <Fragment key={copy}>
-          {disciplines.map((word) => (
+          {t.disciplines.map((word) => (
             <Fragment key={word}>
               <span className={voice ? 'voice text-accent' : undefined}>{word}</span>
               <Mark className="size-[0.32em]" />

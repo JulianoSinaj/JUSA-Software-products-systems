@@ -33,8 +33,9 @@ index.html                     Document shell, meta and Open Graph tags
 src/
   App.tsx                      Page composition (header → sections → footer)
   index.css                    Tailwind import, design tokens (@theme), shared utilities
-  data/                        All copy lists — site, projects, services, process,
-                               stack, experience, stats, FAQ
+  i18n/                        All copy: en.ts (default), sq.ts, it.ts, and the
+                               language provider (index.tsx)
+  data/                        Language-neutral facts: site, projects, services, stack
   lib/
     cn.ts                      Class-name joiner
     motion.ts                  GSAP plugins, named eases, durations, data-attribute reveals
@@ -44,7 +45,7 @@ src/
     sections/                  Hero, Projects, Services, Process, Stack, About, Faq, Contact
     sections/Marquee.tsx       Scroll-driven type band
     motion/                    Terrain (WebGL hero field), SmoothScroll (Lenis), Cursor
-    ui/                        Button (magnetic), Mark, SectionIntro
+    ui/                        Button (magnetic), LanguageSelect, Mark, RailNav, SectionIntro
   hooks/useActiveSection.ts    Highlights the current section in the header
 public/work/                   Project screenshots (desktop and phone)
 ```
@@ -65,8 +66,15 @@ Content is only pre-hidden when `html.has-motion` is set, so it stays visible wi
 
 ## Editing content
 
-- **Add a project:** append an entry to `src/data/projects.ts`. Add screenshots to `public/work/` and set `shot`, or describe the system with `flow`.
-- **Change the nav:** edit `navLinks` in `src/data/site.ts`; each `id` must match a section `id`.
+- **Change a text:** edit the same key in `src/i18n/en.ts`, `sq.ts` and `it.ts`. The build fails if a language misses a key.
+- **Add a project:** add its id and an entry to `src/data/projects.ts`, then its copy under `projects` in each language. Add screenshots to `public/work/` and set `shot`, or describe the system with `flow` in the copy.
+- **Change the nav:** edit `navIds` in `src/data/site.ts` and the labels under `nav` in each language; each id must match a section `id`.
+
+## Languages
+
+English is the default, whatever the browser's language. The picker in the header switches to Albanian or
+Italian and remembers the choice (`localStorage`, `jusa.locale`). All three share one URL, so search engines
+index the English version.
 
 ## Deployment
 

@@ -1,14 +1,14 @@
 import * as Dialog from '@radix-ui/react-dialog'
 import { useEffect, useRef, useState } from 'react'
 import { useActiveSection } from '../../hooks/useActiveSection'
-import { navLinks, site } from '../../data/site'
+import { navIds, site } from '../../data/site'
+import { useLocale } from '../../i18n'
 import { cn } from '../../lib/cn'
 import { ScrollTrigger, gsap, motionEnabled, useGSAP } from '../../lib/motion'
 import { getLenis, scrollToId } from '../motion/SmoothScroll'
 import { ButtonLink } from '../ui/Button'
+import { LanguageSelect } from '../ui/LanguageSelect'
 import { Mark } from '../ui/Mark'
-
-const menuLinks = [...navLinks, { id: 'contact', label: 'Start a project' }]
 
 export function Header() {
   const headerRef = useRef<HTMLElement>(null)
@@ -16,6 +16,11 @@ export function Header() {
   const pending = useRef<string | null>(null)
   const [open, setOpen] = useState(false)
   const active = useActiveSection()
+  const { t } = useLocale()
+  const menuLinks = [
+    ...navIds.map((id) => ({ id, label: t.nav[id] })),
+    { id: 'contact', label: t.common.startProject },
+  ]
 
   useGSAP(
     () => {
@@ -57,14 +62,14 @@ export function Header() {
           {site.studio}
         </a>
 
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label={t.navLabels.main} className="hidden lg:block">
           <ul className="meta flex items-center gap-8 xl:gap-10">
-            {navLinks.map((link) => {
-              const current = active === link.id
+            {navIds.map((id) => {
+              const current = active === id
               return (
-                <li key={link.id}>
+                <li key={id}>
                   <a
-                    href={`#${link.id}`}
+                    href={`#${id}`}
                     aria-current={current ? 'location' : undefined}
                     className={cn(
                       'relative inline-flex min-h-11 items-center transition-colors duration-300',
@@ -78,7 +83,7 @@ export function Header() {
                         current ? 'scale-100 opacity-100' : 'scale-0 opacity-0',
                       )}
                     />
-                    {link.label}
+                    {t.nav[id]}
                   </a>
                 </li>
               )
@@ -87,13 +92,14 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <LanguageSelect />
           <ButtonLink href="#contact" className="max-sm:hidden">
-            Start a project
+            {t.common.startProject}
           </ButtonLink>
 
           <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger className="meta inline-flex min-h-11 items-center gap-3 rounded-full border border-line px-4 lg:hidden">
-              Menu
+              {t.common.menu}
               <span aria-hidden="true" className="flex w-4 flex-col gap-1">
                 <span className="h-px bg-ink" />
                 <span className="h-px w-2/3 bg-ink" />
@@ -108,17 +114,17 @@ export function Header() {
                   pending.current = null
                 }}
               >
-                <Dialog.Title className="sr-only">Menu</Dialog.Title>
+                <Dialog.Title className="sr-only">{t.common.menu}</Dialog.Title>
                 <div className="frame flex h-[4.5rem] items-center justify-between border-b border-line">
                   <span className="flex items-center gap-3 text-lg font-semibold tracking-[-0.04em] uppercase">
                     <Mark />
                     {site.studio}
                   </span>
                   <Dialog.Close className="meta inline-flex min-h-11 items-center rounded-full border border-line px-4">
-                    Close
+                    {t.common.close}
                   </Dialog.Close>
                 </div>
-                <nav aria-label="Menu" className="frame flex flex-1 flex-col justify-center">
+                <nav aria-label={t.common.menu} className="frame flex flex-1 flex-col justify-center">
                   <ol>
                     {menuLinks.map((link, index) => (
                       <li key={link.id} className="overflow-hidden border-b border-line">

@@ -1,13 +1,11 @@
-export interface StackGroup {
-  name: string
-  items: string[]
-}
+export type StackGroupId = 'languages' | 'frameworks' | 'infrastructure'
 
-export const stack: StackGroup[] = [
-  { name: 'Languages', items: ['Java', 'C#', 'Python', 'JavaScript', 'C++', 'HTML5/CSS3'] },
+/** Group names live in `src/i18n/`. */
+export const stack: { id: StackGroupId; items: string[] }[] = [
+  { id: 'languages', items: ['Java', 'C#', 'Python', 'JavaScript', 'C++', 'HTML5/CSS3'] },
   {
-    name: 'Frameworks',
+    id: 'frameworks',
     items: ['.NET 10', 'FastAPI', 'Spring Boot', 'Hibernate/JPA', 'JavaFX', 'React', 'React Native'],
   },
-  { name: 'Infrastructure', items: ['PostgreSQL', 'MongoDB', 'Docker', 'Linux', 'MQTT'] },
+  { id: 'infrastructure', items: ['PostgreSQL', 'MongoDB', 'Docker', 'Linux', 'MQTT'] },
 ]

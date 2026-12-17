@@ -1,7 +1,9 @@
 import { ArrowRight, ChevronDown, LoaderCircle } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FocusEvent, type FormEvent, type ReactNode } from 'react'
 import { site } from '../../data/site'
+import { useLocale } from '../../i18n'
 import {
+  MESSAGE_MAX,
   deliverContact,
   emptyContact,
   topics,
@@ -39,6 +41,7 @@ function Field({
   required?: boolean
   children: ReactNode
 }) {
+  const { t } = useLocale()
   return (
     <div className={cn('field', wide && 'sm:col-span-2')}>
       <label htmlFor={id} className="meta flex justify-between text-faint">
@@ -48,7 +51,7 @@ function Field({
             <span aria-hidden="true" className="text-muted">
               *
             </span>
-            <span className="sr-only">Required</span>
+            <span className="sr-only">{t.form.required}</span>
           </>
         )}
       </label>
@@ -87,6 +90,7 @@ function SentMark() {
 }
 
 export function ContactForm() {
+  const { t } = useLocale()
   const uid = useId()
   const formRef = useRef<HTMLFormElement>(null)
   const successRef = useRef<HTMLHeadingElement>(null)
@@ -98,7 +102,11 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>({ state: 'idle' })
 
   const errors = validateContact(values)
-  const shown = (field: ContactField) => (touched[field] ? errors[field] : undefined)
+  const shown = (field: ContactField) => {
+    const key = touched[field] && errors[field]
+    if (!key) return undefined
+    return key === 'messageLong' ? t.form.errors.messageLong(MESSAGE_MAX) : t.form.errors[key]
+  }
   const id = (field: ContactField) => `${uid}-${field}`
 
   // The form is replaced on success, so move focus to the confirmation.
@@ -145,7 +153,7 @@ export function ContactForm() {
 
     setStatus({ state: 'submitting' })
     try {
-      setStatus({ state: 'sent', result: await deliverContact(values) })
+      setStatus({ state: 'sent', result: await deliverContact(values, t.form) })
     } catch {
       setStatus({ state: 'failed' })
     }
@@ -164,15 +172,13 @@ export function ContactForm() {
       <div role="status" className="flex min-h-[32rem] flex-col items-center justify-center text-center">
         <SentMark />
         <h3 ref={successRef} tabIndex={-1} className="display mt-8 text-5xl">
-          {mail ? 'Ready to send.' : 'Request received.'}
+          {mail ? t.form.readyTitle : t.form.sentTitle}
         </h3>
         <p className="mx-auto mt-5 max-w-md leading-7 text-muted">
-          {mail
-            ? 'Your mail app has opened with your request filled in. Send it from there to complete it.'
-            : 'Thank you. I will review your details and email you within one business day to discuss your project.'}
+          {mail ? t.form.readyBody : t.form.sentBody}
         </p>
         <button type="button" onClick={reset} className="meta mt-10 min-h-11 text-faint underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-accent">
-          Send another request
+          {t.form.again}
         </button>
       </div>
     )
@@ -182,43 +188,43 @@ export function ContactForm() {
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-x-8 gap-y-9 sm:grid-cols-2">
-      <Field id={id('name')} label="Full name" error={shown('name')} required>
+      <Field id={id('name')} label={t.form.name} error={shown('name')} required>
         <input {...control('name')} type="text" autoComplete="name" required />
       </Field>
-      <Field id={id('email')} label="Email" error={shown('email')} required>
+      <Field id={id('email')} label={t.form.email} error={shown('email')} required>
         <input {...control('email')} type="email" autoComplete="email" required />
       </Field>
-      <Field id={id('company')} label="Company (optional)" wide>
+      <Field id={id('company')} label={t.form.company} wide>
         <input {...control('company')} type="text" autoComplete="organization" />
       </Field>
-      <Field id={id('topic')} label="What type of project?" wide>
+      <Field id={id('topic')} label={t.form.topic} wide>
         <select {...control('topic')} className={cn(control('topic').className, 'appearance-none pr-8')}>
           {topics.map((topic) => (
             <option key={topic} value={topic} className="bg-canvas">
-              {topic}
+              {t.form.topics[topic]}
             </option>
           ))}
         </select>
         <ChevronDown className="pointer-events-none absolute right-0 bottom-4 size-4 text-faint" aria-hidden="true" />
       </Field>
-      <Field id={id('timeline')} label="Project timeline (optional)" wide>
-        <input {...control('timeline')} type="text" placeholder="e.g. 8–12 weeks" />
+      <Field id={id('timeline')} label={t.form.timeline} wide>
+        <input {...control('timeline')} type="text" placeholder={t.form.timelinePlaceholder} />
       </Field>
-      <Field id={id('message')} label="Project details (optional)" error={shown('message')} wide>
+      <Field id={id('message')} label={t.form.message} error={shown('message')} wide>
         <textarea {...control('message')} rows={3} className={cn(control('message').className, 'resize-y leading-relaxed')} />
       </Field>
 
       {/* Honeypot: hidden from people and assistive tech, visible to bots. */}
       <div className="hidden" aria-hidden="true">
         <label>
-          Leave this field empty
+          {t.form.honeypot}
           <input tabIndex={-1} autoComplete="off" value={honeypot} onChange={(event) => setHoneypot(event.target.value)} />
         </label>
       </div>
 
       {status.state === 'failed' && (
         <p role="alert" className="border-l-2 border-accent bg-accent/10 px-4 py-3 text-sm leading-relaxed sm:col-span-2">
-          Your request could not be sent. It is still in the form: try again, or reach out on{' '}
+          {t.form.failed}{' '}
           <a href={site.links.github} target="_blank" rel="noreferrer" className="underline underline-offset-4">
             GitHub
           </a>
@@ -244,8 +250,7 @@ export function ContactForm() {
           <span aria-hidden="true" className="mr-1 text-xs text-accent">
             *
           </span>
-          I agree that my contact and project details may be used to respond to this inquiry. I will not include
-          passwords or other sensitive credentials.
+          {t.form.consent}
         </span>
       </label>
 
@@ -259,11 +264,11 @@ export function ContactForm() {
         {submitting ? (
           <>
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
-            Sending
+            {t.form.sending}
           </>
         ) : (
           <>
-            Start a project
+            {t.common.startProject}
             <ArrowRight className="size-4" aria-hidden="true" />
           </>
         )}
