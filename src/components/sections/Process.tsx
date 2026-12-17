@@ -49,9 +49,6 @@ export function Process() {
                   data-reveal-item
                   className="max-lg:rounded-[1.25rem] max-lg:border max-lg:border-canvas/25 max-lg:p-6 lg:pt-10"
                 >
-                  <p aria-hidden="true" className="meta mb-8 lg:hidden">
-                    {t.process.step} {String(index + 1).padStart(2, '0')}
-                  </p>
                   <h3 className="display flex items-center justify-between gap-3 text-3xl">
                     {step.title}
                     <StepIcon className="size-5 shrink-0" strokeWidth={1.5} aria-hidden="true" />

@@ -74,7 +74,6 @@ export interface Copy {
     title: string
     accent: string
     list: string
-    step: string
     steps: { title: string; body: string }[]
   }
   disciplines: string[]
@@ -85,7 +84,6 @@ export interface Copy {
     accent: string
     lead: string
     career: string
-    stats: { value: string; label: string }[]
     milestones: { when: string; title: string; org: string; body: string; points: string[]; current?: boolean }[]
   }
   faq: { label: string; title: string; accent: string; items: { q: string; a: string }[] }
@@ -106,7 +104,7 @@ export interface Copy {
     timeline: string
     timelinePlaceholder: string
     message: string
-    topics: Record<'mvp' | 'platform' | 'scaling' | 'support' | 'security', string>
+    topics: Record<'mvp' | 'platform' | 'scaling' | 'support' | 'security' | 'other', string>
     errors: {
       nameRequired: string
       nameShort: string
@@ -163,8 +161,7 @@ export const en: Copy = {
     role: 'Full-stack developer',
     title: 'Redefining the Art of',
     accent: 'Engineering',
-    intro:
-      'I’m Juliano Sinaj, a remote full-stack developer who can take your product from first idea to production. From backend architecture and APIs to web and mobile interfaces, cloud delivery, and IoT, I bring the pieces together and adapt to the needs of your project.',
+    intro: 'I don’t just write code. I connect the dots, from idea to the screen in your hand.',
     seeWork: 'See the work',
     approach: 'Plan · Design · Build',
     scope: 'Architecture · Interface · Deployment',
@@ -300,7 +297,6 @@ export const en: Copy = {
     title: 'From first message',
     accent: 'to production.',
     list: 'Process steps',
-    step: 'Step',
     steps: [
       {
         title: 'Scope',
@@ -331,14 +327,8 @@ export const en: Copy = {
     label: 'About',
     title: 'The developer',
     accent: 'behind JUSA.',
-    lead: 'Through JUSA, I make the work clear: what your project needs, what I can provide, and how architecture, interface design, implementation, and deployment fit together. I explain the options and guide you along a practical path from idea to production.',
+    lead: 'I’m a full-stack developer with a degree in Computer Science, and JUSA is the name I work under. I design and build websites, mobile apps and the systems behind them for businesses and independent clients. I follow each project myself, from the first conversation to launch, and I explain the choices along the way in plain language.',
     career: 'Career',
-    /* Only claims the repository itself backs up. */
-    stats: [
-      { value: 'Full lifecycle', label: 'from architecture to deployment' },
-      { value: 'Web and mobile', label: 'clients on a shared API' },
-      { value: 'UNICAM', label: 'Computer Science degree, 2026' },
-    ],
     milestones: [
       {
         when: 'Present',
@@ -426,6 +416,7 @@ export const en: Copy = {
       scaling: 'Optimization and scaling',
       support: 'Ongoing team support',
       security: 'Security and infrastructure',
+      other: 'Other',
     },
     errors: {
       nameRequired: 'Enter your name.',

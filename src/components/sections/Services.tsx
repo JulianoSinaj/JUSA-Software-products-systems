@@ -22,7 +22,7 @@ export function Services() {
         <div data-rule className="mt-16 h-px bg-line max-lg:hidden" />
         {/* Below lg: a rail of cards. From lg: ruled rows. */}
         <ul ref={rail.ref} data-reveal-group aria-label={t.services.label} className="rail max-lg:section-gap">
-          {solutions.map(({ id, stack }, index) => (
+          {solutions.map(({ id, stack }) => (
             <li
               key={id}
               data-reveal-item
@@ -32,10 +32,7 @@ export function Services() {
                 aria-hidden="true"
                 className="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-accent transition-[scale] duration-700 ease-out-soft group-hover:scale-x-100 max-lg:hidden"
               />
-              <p aria-hidden="true" className="meta text-accent lg:hidden">
-                {String(index + 1).padStart(2, '0')}
-              </p>
-              <h3 className="display text-[clamp(1.75rem,2.8vw,2.75rem)] transition-[translate] duration-700 ease-out-soft group-hover:translate-x-2 max-lg:mt-4 lg:col-span-5">
+              <h3 className="display text-[clamp(1.75rem,2.8vw,2.75rem)] transition-[translate] duration-700 ease-out-soft group-hover:translate-x-2 lg:col-span-5">
                 {t.solutions[id].title}
               </h3>
               <div className="lg:col-span-4 lg:pt-2">

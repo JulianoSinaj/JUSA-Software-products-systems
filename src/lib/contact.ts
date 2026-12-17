@@ -16,7 +16,7 @@ export interface ContactValues {
 export type ContactField = keyof ContactValues
 export type ContactErrors = Partial<Record<ContactField, keyof Copy['form']['errors']>>
 
-export const topics: TopicId[] = ['mvp', 'platform', 'scaling', 'support', 'security']
+export const topics: TopicId[] = ['mvp', 'platform', 'scaling', 'support', 'security', 'other']
 
 export const emptyContact: ContactValues = {
   name: '',

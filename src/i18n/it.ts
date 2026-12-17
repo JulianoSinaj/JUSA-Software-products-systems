@@ -35,8 +35,7 @@ export const it: Copy = {
     role: 'Sviluppatore full-stack',
     title: 'Ridefinire l’arte',
     accent: 'dell’ingegneria',
-    intro:
-      'Sono Juliano Sinaj, sviluppatore full-stack da remoto, e posso portare il tuo prodotto dalla prima idea alla produzione. Dall’architettura backend e dalle API alle interfacce web e mobile, fino al cloud e all’IoT, metto insieme tutti i pezzi e mi adatto alle esigenze del tuo progetto.',
+    intro: 'Non scrivo solo codice. Unisco i puntini, dall’idea allo schermo che hai in mano.',
     seeWork: 'Guarda i progetti',
     approach: 'Pianificazione · Design · Sviluppo',
     scope: 'Architettura · Interfaccia · Deployment',
@@ -172,7 +171,6 @@ export const it: Copy = {
     title: 'Dal primo messaggio',
     accent: 'alla produzione.',
     list: 'Fasi del processo',
-    step: 'Fase',
     steps: [
       {
         title: 'Analisi',
@@ -203,13 +201,8 @@ export const it: Copy = {
     label: 'Chi sono',
     title: 'Lo sviluppatore',
     accent: 'dietro JUSA.',
-    lead: 'Con JUSA rendo chiaro il lavoro: di cosa ha bisogno il tuo progetto, cosa posso offrire e come si combinano architettura, design dell’interfaccia, sviluppo e rilascio. Ti spiego le opzioni e ti guido lungo un percorso pratico dall’idea alla produzione.',
+    lead: 'Sono uno sviluppatore full-stack con una laurea in Informatica, e JUSA è il nome con cui lavoro. Progetto e realizzo siti web, app mobile e i sistemi che li fanno funzionare, per aziende e clienti indipendenti. Seguo ogni progetto in prima persona, dal primo contatto alla messa online, e spiego le scelte lungo il percorso con parole semplici.',
     career: 'Percorso professionale',
-    stats: [
-      { value: 'Ciclo completo', label: 'dall’architettura al rilascio' },
-      { value: 'Web e mobile', label: 'client su un’API condivisa' },
-      { value: 'UNICAM', label: 'Laurea in Informatica, 2026' },
-    ],
     milestones: [
       {
         when: 'Oggi',
@@ -297,6 +290,7 @@ export const it: Copy = {
       scaling: 'Ottimizzazione e scalabilità',
       support: 'Supporto continuativo al team',
       security: 'Sicurezza e infrastruttura',
+      other: 'Altro',
     },
     errors: {
       nameRequired: 'Inserisci il tuo nome.',

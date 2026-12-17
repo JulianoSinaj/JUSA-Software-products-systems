@@ -19,17 +19,8 @@ export function About() {
           {t.about.lead}
         </SectionIntro>
 
-        <ul data-reveal-group className="section-gap grid border-y border-line sm:grid-cols-3">
-          {t.about.stats.map((stat, index) => (
-            <li key={stat.value} data-reveal-item className={cn('py-8 sm:px-8', index > 0 ? 'border-line max-sm:border-t sm:border-l' : 'sm:pl-0')}>
-              <strong className="display block text-[clamp(2rem,3vw,2.75rem)]">{stat.value}</strong>
-              <span className="mt-2 block text-[15px] text-muted">{stat.label}</span>
-            </li>
-          ))}
-        </ul>
-
         {/* Below lg: the record as swipeable cards. From lg: ruled rows. */}
-        <ol ref={rail.ref} aria-label={t.about.career} className="rail max-lg:mt-10 lg:mt-6">
+        <ol ref={rail.ref} aria-label={t.about.career} className="rail section-gap lg:border-t lg:border-line">
           {t.about.milestones.map((item) => (
             <li
               key={item.title}

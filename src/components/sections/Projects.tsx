@@ -12,7 +12,7 @@ import { ProjectSheet } from './ProjectSheet'
 import { isCode, ProjectVisual } from './ProjectVisual'
 
 /** A project as a mobile card: picture on top, name, and a cue to open it. */
-function ProjectCard({ project, index, onOpen, cardRef }: { project: Project; index: number; onOpen: () => void; cardRef: (node: HTMLButtonElement | null) => void }) {
+function ProjectCard({ project, onOpen, cardRef }: { project: Project; onOpen: () => void; cardRef: (node: HTMLButtonElement | null) => void }) {
   const { t } = useLocale()
   const code = project.href ? isCode(project.href) : false
   return (
@@ -52,10 +52,7 @@ function ProjectCard({ project, index, onOpen, cardRef }: { project: Project; in
         </span>
       )}
       <span className="flex flex-1 flex-col p-5">
-        <span className="meta flex justify-between text-faint">
-          <span className="text-accent">{String(index + 1).padStart(2, '0')}</span>
-          <span>{code ? t.work.sourceCode : project.demo ? t.work.firstDemo : t.work.liveSite}</span>
-        </span>
+        <span className="meta text-faint">{code ? t.work.sourceCode : project.demo ? t.work.firstDemo : t.work.liveSite}</span>
         <span className="display mt-5 block text-[2.25rem]">{project.name}</span>
         <span className="voice mt-2 mb-6 block text-lg leading-snug text-accent">{project.kind}</span>
         <span className="mt-auto flex items-center justify-between border-t border-line pt-4">
@@ -127,7 +124,6 @@ export function Projects() {
                 <li key={project.id} data-reveal-item>
                   <ProjectCard
                     project={project}
-                    index={index}
                     onOpen={() => setOpenIndex(index)}
                     cardRef={(node) => {
                       cards.current[index] = node

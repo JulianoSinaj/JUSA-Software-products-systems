@@ -35,8 +35,7 @@ export const sq: Copy = {
     role: 'Zhvillues full-stack',
     title: 'Ripërkufizoj artin e',
     accent: 'inxhinierisë',
-    intro:
-      'Jam Juliano Sinaj, zhvillues full-stack që punon në distancë dhe e çon produktin tuaj nga ideja e parë deri në publikim. Nga arkitektura e backend-it dhe API-të te ndërfaqet web e mobile, cloud-i dhe IoT, i bashkoj të gjitha pjesët dhe u përshtatem nevojave të projektit tuaj.',
+    intro: 'Nuk shkruaj thjesht kod. I lidh pikat, nga ideja deri tek ekrani në dorën tuaj.',
     seeWork: 'Shiko punët',
     approach: 'Planifikim · Dizajn · Ndërtim',
     scope: 'Arkitekturë · Ndërfaqe · Publikim',
@@ -172,7 +171,6 @@ export const sq: Copy = {
     title: 'Nga mesazhi i parë',
     accent: 'te publikimi.',
     list: 'Hapat e procesit',
-    step: 'Hapi',
     steps: [
       {
         title: 'Analiza',
@@ -203,13 +201,8 @@ export const sq: Copy = {
     label: 'Rreth meje',
     title: 'Zhvilluesi',
     accent: 'pas JUSA-s.',
-    lead: 'Përmes JUSA-s e bëj punën të qartë: çfarë i duhet projektit tuaj, çfarë mund të ofroj dhe si lidhen mes tyre arkitektura, dizajni i ndërfaqes, zhvillimi dhe publikimi. Ju shpjegoj mundësitë dhe ju udhëheq në një rrugë praktike nga ideja deri në publikim.',
+    lead: 'Jam zhvillues full-stack me diplomë në Informatikë dhe JUSA është emri me të cilin punoj. Projektoj dhe ndërtoj faqe web, aplikacione mobile dhe sistemet pas tyre, për biznese dhe klientë të pavarur. E ndjek vetë çdo projekt, nga biseda e parë deri në publikim, dhe i shpjegoj zgjedhjet gjatë rrugës me fjalë të thjeshta.',
     career: 'Karriera',
-    stats: [
-      { value: 'Cikël i plotë', label: 'nga arkitektura te publikimi' },
-      { value: 'Web dhe mobile', label: 'aplikacione mbi një API të përbashkët' },
-      { value: 'UNICAM', label: 'Diplomë në Informatikë, 2026' },
-    ],
     milestones: [
       {
         when: 'Aktualisht',
@@ -297,6 +290,7 @@ export const sq: Copy = {
       scaling: 'Optimizim dhe zgjerim',
       support: 'Mbështetje e vazhdueshme për ekipin',
       security: 'Siguri dhe infrastrukturë',
+      other: 'Tjetër',
     },
     errors: {
       nameRequired: 'Shkruani emrin tuaj.',
